@@ -92,7 +92,8 @@ A **Home Assistant** card that draws your stove: animated flame behind the glass
 | `flame_color` | `natural` `blue` `green` `purple` | `natural` |
 | `flame_mode` | `real` `always` `never` | `real` |
 | `flame_size`, `flame_speed` | 50–130, 40–180 | `100` |
-| `sparks` `show_heat` `show_smoke` `glow` `animations` | `true` `false` | `true` |
+| `animations` | `full` `light` `off` (anche per singolo dispositivo dalla finestra Info / also per device, in the Info window) | `full` |
+| `sparks` `show_heat` `show_smoke` `glow` | `true` `false` | `true` |
 | `display_color` | `amber` `white` `cyan` `green` `red` | `amber` |
 | `display_main` | `room` `target` | `room` |
 | `decimals`, `show_status` | 0–1, `true`/`false` | `1`, `true` |
