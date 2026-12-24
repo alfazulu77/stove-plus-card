@@ -2,6 +2,7 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.10%2B-03a9f4)
+![Versione](https://img.shields.io/badge/versione-1.3.0-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 **🇮🇹 [Italiano](#-italiano) · 🇬🇧 [English](#-english)**
@@ -166,3 +167,12 @@ La stufa non è riconosciuta bene? Apri una segnalazione con l'elenco delle enti
 La card invia solo i comandi della tua integrazione e non sostituisce i controlli sulla stufa. / The card only sends your integration's commands and does not replace checks on the stove.
 
 Progetto indipendente, non collegato ai produttori di stufe. Licenza MIT. / Independent project, not affiliated with any stove manufacturer. MIT licence.
+
+## Versioni / Changelog
+
+La versione installata si legge in fondo alla scheda **Info** della card. / The installed version is shown at the bottom of the **Info** tab.
+
+- **1.3.0** – animazioni complete, ridotte o spente, anche per singolo dispositivo / full, reduced or no animations, also per device
+- **1.2.0** – termometri e sensori a piacere, con umidità / any thermometer or sensor, with humidity
+- **1.1.0** – programmazione, marca e modello, forma slanciata, nuovi colori / schedules, brand and model, slim shape, new colours
+- **1.0.0** – prima versione / first version
