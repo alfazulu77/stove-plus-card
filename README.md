@@ -36,9 +36,23 @@ Una card per **Home Assistant** che disegna la tua stufa: fiamma animata dietro 
 
 1. **HACS** → **⋮** → **Repository personalizzati**.
 2. Incolla `https://github.com/alfazulu77/stove-plus-card`, categoria **Dashboard**, **Aggiungi**.
-3. Cerca **Stove+ card**, **Scarica**, poi ricarica la pagina (nell'app: chiudila e riaprila).
+3. Cerca **Stove+ card** e premi **Scarica**.
+4. Ricarica la pagina (nell'app: chiudila e riaprila).
 
-**A mano:** copia `stove-plus-card.js` in `/config/www/` e aggiungi la risorsa `/local/stove-plus-card.js` di tipo *Modulo JavaScript*.
+HACS aggiunge da solo la risorsa `/hacsfiles/stove-plus-card/stove-plus-card.js`.
+
+### Installazione manuale
+
+1. Scarica [`stove-plus-card.js`](https://github.com/alfazulu77/stove-plus-card/raw/main/stove-plus-card.js).
+2. Copialo nella cartella `www` dentro la configurazione di Home Assistant: `/config/www/stove-plus-card.js`. Se `www` non esiste, creala e riavvia Home Assistant.
+3. **Impostazioni → Plance → ⋮ → Risorse → Aggiungi risorsa** (serve la *Modalità avanzata* nel profilo):
+   - URL: `/local/stove-plus-card.js`
+   - Tipo: **Modulo JavaScript**
+4. Ricarica la pagina.
+
+Quando aggiorni il file, cambia l'URL in `/local/stove-plus-card.js?v=2` (poi `?v=3`…), altrimenti resta in memoria la versione vecchia.
+
+> Usa **un solo** metodo: con entrambi la card viene caricata due volte.
 
 ### Uso
 
@@ -61,7 +75,15 @@ A **Home Assistant** card that draws your stove: animated flame behind the glass
 - 🔒 **Confirmation** before turning on or off.
 - 🎨 **Many options**, all in the visual editor. Italian and English.
 
-**Install:** HACS → ⋮ → Custom repositories → `https://github.com/alfazulu77/stove-plus-card`, category **Dashboard**, then download **Stove+ card** and reload the page.
+### Install with HACS
+
+HACS → ⋮ → Custom repositories → `https://github.com/alfazulu77/stove-plus-card`, category **Dashboard**. Download **Stove+ card** and reload the page. HACS adds the resource `/hacsfiles/stove-plus-card/stove-plus-card.js` by itself.
+
+### Manual install
+
+1. Download [`stove-plus-card.js`](https://github.com/alfazulu77/stove-plus-card/raw/main/stove-plus-card.js) and copy it to `/config/www/stove-plus-card.js` (create `www` if missing, then restart Home Assistant).
+2. **Settings → Dashboards → ⋮ → Resources → Add resource**: URL `/local/stove-plus-card.js`, type **JavaScript module**.
+3. Reload the page. After each update change the URL to `/local/stove-plus-card.js?v=2`, `?v=3`… Use only one of the two methods.
 
 ---
 
