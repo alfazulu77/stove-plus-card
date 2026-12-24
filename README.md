@@ -22,6 +22,7 @@ Una card per **Home Assistant** che disegna la tua stufa: fiamma animata dietro 
 - 🔍 **Riconosce da sola le entità** dello stesso dispositivo. Puoi sempre indicarle a mano.
 - 📱 **Telefono e tablet**: comandi sotto la stufa sugli schermi stretti, di fianco su quelli larghi (da 540 px).
 - 📅 **Programmazione**: scegli orari, giorni, temperatura e potenza; la card crea una vera **automazione** di Home Assistant. Mostra anche le automazioni che usano già la stufa e puoi attivarle o disattivarle.
+- 🌡️ **Termometri a piacere**: aggiungi quanti sensori vuoi (esterno, camere…) con nome, icona, umidità e posizione: in un riquadro, come etichetta o sulla stufa.
 - 🏷️ **Marca e modello** scritti sulla stufa, con stile, carattere e colore a scelta.
 - 🔒 **Conferma** prima di accendere o spegnere.
 - 🎨 **Tante personalizzazioni**, tutte dall'editor visuale: forma, colori, vetro, maniglia, combustibile, fiamma, display, sfondo, decorazione natalizia…
@@ -55,6 +56,7 @@ A **Home Assistant** card that draws your stove: animated flame behind the glass
 - 🔍 **Detects sibling entities** of the same device; you can always set them by hand.
 - 📱 **Phone and tablet**: controls below on narrow cards, beside on wide ones (540 px and up).
 - 📅 **Schedules**: pick times, days, temperature and power; the card creates a real Home Assistant **automation**. It also lists the automations that already use the stove, with a switch for each.
+- 🌡️ **Add any thermometer**: as many sensors as you like (outdoor, bedrooms…) with name, icon, humidity and position: tile, small label or on the stove.
 - 🏷️ **Brand and model** written on the stove, with your style, font and colour.
 - 🔒 **Confirmation** before turning on or off.
 - 🎨 **Many options**, all in the visual editor. Italian and English.
@@ -101,7 +103,8 @@ A **Home Assistant** card that draws your stove: animated flame behind the glass
 | `confirm`, `show_badges`, `show_schedule` | `true` `false` | `true` |
 | `autodetect` | `true` `false` | `true` |
 | `power` `status` `power_level` `fan` `eco` `chrono` `room_temperature` `target_temperature` `smoke_temperature` `smoke_fan` `water_temperature` `pellet_level` `pump` | entità / entity (`false` = nascondi / hide) | auto |
-| `extra` | elenco di entità / list of entities | |
+| `extra` | elenco / list: `entity`, `name`, `icon`, `humidity`, `place` (`tile` `chip` `stove`) | |
+| `extra_title` | testo / text | |
 | `states` | stati personalizzati / custom status mapping | |
 
 I colori si scrivono come `'#336699'` o `[51, 102, 153]`. Per creare i programmi serve un utente amministratore. / Colours can be `'#336699'` or `[51, 102, 153]`. Creating schedules requires an administrator.
@@ -118,6 +121,10 @@ window_shape: arch
 status: sensor.stove_action
 power_level: number.stove_power_level
 extra:
+  - entity: sensor.outdoor_temperature
+    humidity: sensor.outdoor_humidity
+    name: Esterno
+    place: tile
   - sensor.stove_total_hours
   - entity: sensor.pellet_bags
     name: Sacchi
