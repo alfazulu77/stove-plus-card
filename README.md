@@ -62,6 +62,24 @@ type: custom:stove-plus-card
 entity: climate.la_mia_stufa
 ```
 
+### Personalizzare dall'editor visuale
+
+1. Apri la plancia e tocca la **matita** in alto a destra.
+2. Tocca **Modifica** sulla card.
+3. Se vedi il codice YAML, tocca **Mostra editor visuale** in basso a sinistra.
+4. Apri una sezione, cambia le opzioni (l'anteprima si aggiorna subito) e premi **Salva**.
+
+| Sezione | Cosa si cambia |
+|---|---|
+| **Aspetto** | forma, finitura, colori, vetro, maniglia, sfondo, decorazione, dimensione |
+| **Marca e modello** | testo, stile, carattere, colore, grandezza |
+| **Colori dei singoli pezzi** | maniglia, cornice, griglia, tubo, interno |
+| **Fiamma e animazioni** | combustibile, colore e altezza della fiamma, animazioni |
+| **Display** | colore, numero principale, decimali |
+| **Comandi e disposizione** | verticale o orizzontale, comandi, conferme, programmazione |
+| **Termometri e altri sensori** | sensori a piacere con nome, icona, umidità e posizione |
+| **Entità** | entità della stufa, se non vengono riconosciute da sole |
+
 ## 🇬🇧 English
 
 A **Home Assistant** card that draws your stove: animated flame behind the glass, temperature on the display, sensors where they belong and controls that open when you touch the stove. It works with **pellet, wood and gas** stoves that have a `climate` (or `water_heater`) entity, or even just a switch and a few sensors.
@@ -85,6 +103,24 @@ HACS → ⋮ → Custom repositories → `https://github.com/alfazulu77/stove-pl
 1. Download [`stove-plus-card.js`](https://github.com/alfazulu77/stove-plus-card/raw/main/stove-plus-card.js) and copy it to `/config/www/stove-plus-card.js` (create `www` if missing, then restart Home Assistant).
 2. **Settings → Dashboards → ⋮ → Resources → Add resource**: URL `/local/stove-plus-card.js`, type **JavaScript module**.
 3. Reload the page. After each update change the URL to `/local/stove-plus-card.js?v=2`, `?v=3`… Use only one of the two methods.
+
+### Customise with the visual editor
+
+1. Open the dashboard and tap the **pencil** at the top right.
+2. Tap **Edit** on the card.
+3. If you see YAML code, tap **Show visual editor** at the bottom left.
+4. Open a section, change the options (the preview updates at once) and press **Save**.
+
+| Section | What you can change |
+|---|---|
+| **Appearance** | shape, finish, colours, window, handle, background, decoration, size |
+| **Brand and model** | text, style, font, colour, size |
+| **Colours of single parts** | handle, frame, grille, pipe, fire chamber |
+| **Flame and animations** | fuel, flame colour and height, animations |
+| **Display** | colour, main number, decimals |
+| **Controls and layout** | vertical or horizontal, controls, confirmations, schedules |
+| **Thermometers and other sensors** | any sensor with name, icon, humidity and position |
+| **Entities** | stove entities, if not detected automatically |
 
 ---
 
