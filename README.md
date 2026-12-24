@@ -1,0 +1,125 @@
+# Stove+ card
+
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
+![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.8%2B-03a9f4)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+**🇮🇹 [Italiano](#-italiano) · 🇬🇧 [English](#-english)**
+
+![Stove+ card](images/preview.png)
+
+---
+
+## 🇮🇹 Italiano
+
+Una card per **Home Assistant** che disegna la tua stufa: fiamma animata dietro il vetro, temperatura sul display, sensori al loro posto e comandi che si aprono toccando la stufa. Funziona con le stufe **a pellet, a legna e a gas** che hanno un'entità `climate` (o `water_heater`), oppure anche solo un interruttore e qualche sensore.
+
+### Cosa fa
+
+- 🔥 **Fiamma viva**: segue lo stato (accensione, lavoro, spegnimento, allarme) e la potenza. Si ferma quando la card non è visibile.
+- 👆 **Tocca la stufa**: display → temperatura e programmi; vetro → potenza, eco e crono; griglia → ventola; tubo → stato e sensori.
+- 🌡️ **Sensori al posto giusto**: ambiente sul display, fumi vicino al tubo, ventola accanto alla griglia, potenza sotto il vetro.
+- 🔍 **Riconosce da sola le entità** dello stesso dispositivo. Puoi sempre indicarle a mano.
+- 📱 **Telefono e tablet**: comandi sotto la stufa sugli schermi stretti, di fianco su quelli larghi (da 540 px).
+- 🔒 **Conferma** prima di accendere o spegnere.
+- 🎨 **Tante personalizzazioni**, tutte dall'editor visuale: forma, colori, vetro, maniglia, combustibile, fiamma, display, sfondo, decorazione natalizia…
+- 🌐 Italiano e inglese.
+
+![Finestra dei comandi](images/window.png)
+![Stili](images/styles.png)
+
+### Installazione con HACS
+
+1. **HACS** → **⋮** → **Repository personalizzati**.
+2. Incolla `https://github.com/alfazulu77/stove-plus-card`, categoria **Dashboard**, **Aggiungi**.
+3. Cerca **Stove+ card**, **Scarica**, poi ricarica la pagina (nell'app: chiudila e riaprila).
+
+**A mano:** copia `stove-plus-card.js` in `/config/www/` e aggiungi la risorsa `/local/stove-plus-card.js` di tipo *Modulo JavaScript*.
+
+### Uso
+
+```yaml
+type: custom:stove-plus-card
+entity: climate.la_mia_stufa
+```
+
+## 🇬🇧 English
+
+A **Home Assistant** card that draws your stove: animated flame behind the glass, temperature on the display, sensors where they belong and controls that open when you touch the stove. It works with **pellet, wood and gas** stoves that have a `climate` (or `water_heater`) entity, or even just a switch and a few sensors.
+
+- 🔥 **Live flame** that follows the status and the power level, paused when the card is not visible.
+- 👆 **Touch the stove**: display → temperature and presets; glass → power, eco, schedule; grille → fan; pipe → status and sensors.
+- 🔍 **Detects sibling entities** of the same device; you can always set them by hand.
+- 📱 **Phone and tablet**: controls below on narrow cards, beside on wide ones (540 px and up).
+- 🔒 **Confirmation** before turning on or off.
+- 🎨 **Many options**, all in the visual editor. Italian and English.
+
+**Install:** HACS → ⋮ → Custom repositories → `https://github.com/alfazulu77/stove-plus-card`, category **Dashboard**, then download **Stove+ card** and reload the page.
+
+---
+
+## Opzioni / Options
+
+| Opzione / Option | Valori / Values | Predefinito / Default |
+|---|---|---|
+| `entity` | `climate.*`, `water_heater.*` | |
+| `name`, `brand` | testo / text | |
+| `language` | `auto` `it` `en` | `auto` |
+| `shape` | `round` `square` `classic` | `round` |
+| `finish` | `slots` `smooth` `tiles` | `slots` |
+| `color` | `black` `anthracite` `grey` `white` `ivory` `red` `brown` `green` `blue` `stone` `custom` (+ `custom_color: '#336699'`) | `black` |
+| `front_color` | `same` o un colore / or a colour (+ `custom_front_color`) | `same` |
+| `window_shape` | `tall` `wide` `arch` | `tall` |
+| `handle` | `right` `left` `none` | `right` |
+| `show_pipe` | `true` `false` | `true` |
+| `background` | `dark` `transparent` `room` `theme` `custom` (+ `custom_background`: CSS) | `dark` |
+| `decoration` | `none` `auto` (8/12 → 6/1) `christmas` | `none` |
+| `scale` | 50–100 | `100` |
+| `fuel` | `pellet` `wood` `gas` | `pellet` |
+| `flame_color` | `natural` `blue` `green` `purple` | `natural` |
+| `flame_mode` | `real` `always` `never` | `real` |
+| `flame_size`, `flame_speed` | 50–130, 40–180 | `100` |
+| `sparks` `show_heat` `show_smoke` `glow` `animations` | `true` `false` | `true` |
+| `display_color` | `amber` `white` `cyan` `green` `red` | `amber` |
+| `display_main` | `room` `target` | `room` |
+| `decimals`, `show_status` | 0–1, `true`/`false` | `1`, `true` |
+| `layout` | `auto` `vertical` `horizontal` | `auto` |
+| `controls` | `full` `compact` `none` | `full` |
+| `accent_color` | `'#ff8a3d'` | |
+| `step` `min_temp` `max_temp` | numeri / numbers | dalla stufa / from the stove |
+| `confirm`, `show_badges` | `true` `false` | `true` |
+| `autodetect` | `true` `false` | `true` |
+| `power` `status` `power_level` `fan` `eco` `chrono` `room_temperature` `target_temperature` `smoke_temperature` `smoke_fan` `water_temperature` `pellet_level` `pump` | entità / entity (`false` = nascondi / hide) | auto |
+| `extra` | elenco di entità / list of entities | |
+| `states` | stati personalizzati / custom status mapping | |
+
+### Esempio completo / Full example
+
+```yaml
+type: custom:stove-plus-card
+entity: climate.stove
+name: Stufa
+color: white
+front_color: black
+window_shape: arch
+status: sensor.stove_action
+power_level: number.stove_power_level
+extra:
+  - sensor.stove_total_hours
+  - entity: sensor.pellet_bags
+    name: Sacchi
+    icon: mdi:sack
+# Se la stufa usa stati particolari / If your stove uses unusual status values:
+# off, ignition, heating, idle, cooling, cleaning, error, offline
+states:
+  ignition: ['2', 'FASE 1']
+  heating: ['5']
+```
+
+La stufa non è riconosciuta bene? Apri una segnalazione con l'elenco delle entità e dei loro stati. / Your stove is not detected properly? Open an issue with its entities and states.
+
+## Sicurezza / Safety
+
+La card invia solo i comandi della tua integrazione e non sostituisce i controlli sulla stufa. / The card only sends your integration's commands and does not replace checks on the stove.
+
+Progetto indipendente, non collegato ai produttori di stufe. Licenza MIT. / Independent project, not affiliated with any stove manufacturer. MIT licence.
