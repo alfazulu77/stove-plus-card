@@ -1,7 +1,7 @@
 /*! Stove+ card per Home Assistant / for Home Assistant — https://github.com/alfazulu77/stove-plus-card — MIT */
 (() => {
 'use strict';
-const CARD_VERSION = '1.0.0';
+const CARD_VERSION = '1.1.0';
 
 /* ───────────── Testi / Texts ───────────── */
 const TXT = {
@@ -11,6 +11,7 @@ const TXT = {
     temp: 'Temperatura', flame: 'Fiamma', air: 'Aria', info: 'Info', room: 'Ambiente', target: 'Impostata', setTo: 'Imposta',
     power: 'Potenza', fan: 'Ventola', eco: 'Eco', chrono: 'Crono', auto: 'Auto', smoke: 'Fumi', smokeFan: 'Aspiratore', water: 'Acqua', pellet: 'Pellet', status: 'Stato', pump: 'Pompa',
     turnOn: 'Accendi', turnOff: 'Spegni', askOn: 'Vuoi accendere la stufa?', askOff: 'Vuoi spegnere la stufa?', askOnNote: 'Controlla che il braciere sia pulito, lo sportello chiuso e che nessuno stia lavorando sulla stufa.', cancel: 'Annulla', close: 'Chiudi', preset: 'Programma', noCtl: 'La tua integrazione non mette a disposizione questo comando.', noEntity: 'Scegli l’entità della stufa nelle impostazioni della card.', notFound: 'Entità non trovata', failed: 'Comando non riuscito', details: 'Tocca una voce per i dettagli e lo storico.',
+    sched: 'Orari', schedule: 'Programmazione', add: 'Aggiungi programma', edit: 'Modifica programma', newS: 'Nuovo programma', onAt: 'Accendi alle', offAt: 'Spegni alle', days: 'Giorni', every: 'tutti i giorni', setT: 'Imposta la temperatura', setP: 'Potenza', keep: 'Non cambiare', cold: 'Accendi solo se in casa è più freddo della temperatura scelta', save: 'Salva', del: 'Elimina', askDel: 'Vuoi eliminare questo programma?', delNote: 'Verrà cancellata anche l’automazione in Home Assistant.', none: 'Nessun programma o automazione per la stufa.', admin: 'Solo un utente amministratore può creare o modificare i programmi.', own: 'Programmi della stufa', others: 'Altre automazioni che usano la stufa', schedNote: 'Ogni programma è un’automazione vera: la trovi anche in Impostazioni → Automazioni.', safe: 'La stufa si accenderà da sola all’ora scelta: braciere pulito, sportello chiuso e pellet nel serbatoio.', chronoOn: 'Il crono interno della stufa è attivo: potrebbe accenderla o spegnerla in altri orari.', needOne: 'Scegli almeno un orario e un giorno.', sameT: 'Accensione e spegnimento non possono avere la stessa ora.', custom: 'Questa automazione è stata modificata a mano: aprila in Home Assistant.', open: 'Apri', desc2: 'Creata da Stove+ card', active: 'attivi',
     st: { off: 'Spenta', check: 'Controllo iniziale', clean_all: 'Pulizia braciere', loading: 'Carico pellet', waiting: 'Attesa fiamma', ignition: 'Accensione', stabilization: 'Stabilizzazione', heating: 'In funzione', stopping: 'Spegnimento', idle: 'In attesa', low_pellet: 'Pellet in esaurimento', end_pellet: 'Pellet finito', anti_freeze: 'Antigelo', error_ignition_failed: 'Mancata accensione', error_cover_open: 'Coperchio aperto', error_no_pellet: 'Pellet finito', error_flame_stop: 'Fiamma spenta', not_connected: 'Non collegata' }
   },
   en: {
@@ -19,34 +20,35 @@ const TXT = {
     temp: 'Temperature', flame: 'Flame', air: 'Air', info: 'Info', room: 'Room', target: 'Target', setTo: 'Set to',
     power: 'Power', fan: 'Fan', eco: 'Eco', chrono: 'Schedule', auto: 'Auto', smoke: 'Flue gas', smokeFan: 'Exhaust fan', water: 'Water', pellet: 'Pellets', status: 'Status', pump: 'Pump',
     turnOn: 'Turn on', turnOff: 'Turn off', askOn: 'Turn the stove on?', askOff: 'Turn the stove off?', askOnNote: 'Check that the burn pot is clean, the door is closed and nobody is working on the stove.', cancel: 'Cancel', close: 'Close', preset: 'Preset', noCtl: 'Your integration does not provide this control.', noEntity: 'Choose the stove entity in the card settings.', notFound: 'Entity not found', failed: 'Command failed', details: 'Tap an item for details and history.',
+    sched: 'Times', schedule: 'Schedule', add: 'Add schedule', edit: 'Edit schedule', newS: 'New schedule', onAt: 'Turn on at', offAt: 'Turn off at', days: 'Days', every: 'every day', setT: 'Set the temperature', setP: 'Power', keep: 'Leave as is', cold: 'Turn on only if the room is colder than the chosen temperature', save: 'Save', del: 'Delete', askDel: 'Delete this schedule?', delNote: 'The Home Assistant automation will be deleted too.', none: 'No schedules or automations for the stove.', admin: 'Only an administrator can create or change schedules.', own: 'Stove schedules', others: 'Other automations using the stove', schedNote: 'Every schedule is a real automation: you also find it in Settings → Automations.', safe: 'The stove will start by itself at the chosen time: clean burn pot, door closed and pellets in the hopper.', chronoOn: 'The stove’s own schedule mode is on: it may start or stop the stove at other times.', needOne: 'Choose at least one time and one day.', sameT: 'On and off times cannot be the same.', custom: 'This automation was edited by hand: open it in Home Assistant.', open: 'Open', desc2: 'Created by Stove+ card', active: 'active',
     st: { off: 'Off', check: 'Self check', clean_all: 'Cleaning burn pot', loading: 'Loading pellets', waiting: 'Waiting for flame', ignition: 'Ignition', stabilization: 'Stabilising', heating: 'Heating', stopping: 'Shutting down', idle: 'Standby', low_pellet: 'Low pellets', end_pellet: 'Out of pellets', anti_freeze: 'Anti-freeze', error_ignition_failed: 'Ignition failed', error_cover_open: 'Lid open', error_no_pellet: 'Out of pellets', error_flame_stop: 'Flame lost', not_connected: 'Not connected' }
   }
 };
 const LBL = {
   it: { entity: 'Stufa (termostato)', name: 'Nome', language: 'Lingua', _look: 'Aspetto', _fire: 'Fiamma e animazioni', _disp: 'Display', _ctl: 'Comandi e disposizione', _ent: 'Entità (vuote = riconosciute da sole)',
-    shape: 'Forma', color: 'Colore rivestimento', custom_color: 'Colore personalizzato (es. #336699)', front_color: 'Colore frontale', custom_front_color: 'Frontale personalizzato (es. #222222)', finish: 'Finitura', window_shape: 'Forma del vetro', handle: 'Maniglia', show_pipe: 'Mostra tubo fumi', brand: 'Scritta sul frontale', background: 'Sfondo', custom_background: 'Sfondo personalizzato (CSS)', decoration: 'Decorazione',
+    shape: 'Forma', front_style: 'Tipo di frontale', color: 'Colore rivestimento', custom_color: 'Colore personalizzato', front_color: 'Colore frontale', custom_front_color: 'Frontale personalizzato', finish: 'Finitura', window_shape: 'Forma del vetro', handle: 'Maniglia', show_pipe: 'Mostra tubo fumi', top_color: 'Colore del piano superiore', custom_top_color: 'Piano personalizzato', handle_color: 'Colore maniglia', frame_color: 'Colore cornice del vetro', grille_color: 'Colore griglia', pipe_color: 'Colore tubo', glass_color: 'Colore interno camera', brand: 'Marca', model: 'Modello', brand_style: 'Stile della scritta', brand_font: 'Carattere', brand_size: 'Grandezza scritta', brand_color: 'Colore scritta', _brand: 'Marca e modello', _parts: 'Colori dei singoli pezzi', show_schedule: 'Mostra la programmazione', background: 'Sfondo', custom_background: 'Sfondo personalizzato (CSS)', decoration: 'Decorazione',
     fuel: 'Combustibile', flame_color: 'Colore fiamma', flame_size: 'Altezza fiamma', flame_speed: 'Velocità fiamma', flame_mode: 'Fiamma visibile', sparks: 'Scintille', show_heat: 'Aria calda animata', show_smoke: 'Fumo dal tubo', glow: 'Bagliore sulla stanza', animations: 'Animazioni',
     display_color: 'Colore del display', display_main: 'Numero principale', show_status: 'Mostra lo stato', decimals: 'Decimali', scale: 'Dimensione stufa',
-    layout: 'Disposizione', controls: 'Comandi', step: 'Passo temperatura', min_temp: 'Temperatura minima', max_temp: 'Temperatura massima', confirm: 'Chiedi conferma', show_badges: 'Etichette sulla stufa', accent_color: 'Colore dei comandi (es. #ff8a3d)',
+    layout: 'Disposizione', controls: 'Comandi', step: 'Passo temperatura', min_temp: 'Temperatura minima', max_temp: 'Temperatura massima', confirm: 'Chiedi conferma', show_badges: 'Etichette sulla stufa', accent_color: 'Colore dei comandi',
     power: 'Accensione', status: 'Stato', power_level: 'Potenza', fan: 'Ventola', eco: 'Modalità eco', chrono: 'Modalità crono', room_temperature: 'Temperatura ambiente', target_temperature: 'Temperatura impostata', smoke_temperature: 'Temperatura fumi', smoke_fan: 'Giri aspiratore', water_temperature: 'Temperatura acqua', pellet_level: 'Livello pellet', pump: 'Pompa', extra: 'Altre entità da mostrare', autodetect: 'Riconosci le entità da sola' },
   en: { entity: 'Stove (climate)', name: 'Name', language: 'Language', _look: 'Appearance', _fire: 'Flame and animations', _disp: 'Display', _ctl: 'Controls and layout', _ent: 'Entities (empty = detected automatically)',
-    shape: 'Shape', color: 'Cladding colour', custom_color: 'Custom colour (e.g. #336699)', front_color: 'Front colour', custom_front_color: 'Custom front (e.g. #222222)', finish: 'Finish', window_shape: 'Window shape', handle: 'Handle', show_pipe: 'Show flue pipe', brand: 'Text on the front', background: 'Background', custom_background: 'Custom background (CSS)', decoration: 'Decoration',
+    shape: 'Shape', front_style: 'Front type', color: 'Cladding colour', custom_color: 'Custom colour', front_color: 'Front colour', custom_front_color: 'Custom front', finish: 'Finish', window_shape: 'Window shape', handle: 'Handle', show_pipe: 'Show flue pipe', top_color: 'Top colour', custom_top_color: 'Custom top', handle_color: 'Handle colour', frame_color: 'Window frame colour', grille_color: 'Grille colour', pipe_color: 'Pipe colour', glass_color: 'Fire chamber colour', brand: 'Brand', model: 'Model', brand_style: 'Text style', brand_font: 'Font', brand_size: 'Text size', brand_color: 'Text colour', _brand: 'Brand and model', _parts: 'Colours of single parts', show_schedule: 'Show schedules', background: 'Background', custom_background: 'Custom background (CSS)', decoration: 'Decoration',
     fuel: 'Fuel', flame_color: 'Flame colour', flame_size: 'Flame height', flame_speed: 'Flame speed', flame_mode: 'Show flame', sparks: 'Sparks', show_heat: 'Animated warm air', show_smoke: 'Smoke from the pipe', glow: 'Glow on the room', animations: 'Animations',
     display_color: 'Display colour', display_main: 'Main number', show_status: 'Show status', decimals: 'Decimals', scale: 'Stove size',
-    layout: 'Layout', controls: 'Controls', step: 'Temperature step', min_temp: 'Minimum temperature', max_temp: 'Maximum temperature', confirm: 'Ask for confirmation', show_badges: 'Labels on the stove', accent_color: 'Controls colour (e.g. #ff8a3d)',
+    layout: 'Layout', controls: 'Controls', step: 'Temperature step', min_temp: 'Minimum temperature', max_temp: 'Maximum temperature', confirm: 'Ask for confirmation', show_badges: 'Labels on the stove', accent_color: 'Controls colour',
     power: 'On/off', status: 'Status', power_level: 'Power level', fan: 'Fan', eco: 'Eco mode', chrono: 'Schedule mode', room_temperature: 'Room temperature', target_temperature: 'Target temperature', smoke_temperature: 'Flue gas temperature', smoke_fan: 'Exhaust fan speed', water_temperature: 'Water temperature', pellet_level: 'Pellet level', pump: 'Pump', extra: 'Other entities to show', autodetect: 'Detect entities automatically' }
 };
 const OPT = {
-  it: { round: 'Tonda', square: 'Squadrata', classic: 'Classica con piedini', black: 'Nero', anthracite: 'Antracite', grey: 'Grigio', white: 'Bianco', ivory: 'Avorio', red: 'Bordeaux', brown: 'Marrone', green: 'Verde', blue: 'Blu', stone: 'Pietra', custom: 'Personalizzato', same: 'Come il rivestimento', slots: 'Fessure', smooth: 'Liscia', tiles: 'Piastrelle', tall: 'Verticale', wide: 'Largo', arch: 'Ad arco', right: 'Destra', left: 'Sinistra', none: 'Nessuno', transparent: 'Trasparente', dark: 'Scuro', room: 'Stanza', theme: 'Tema di Home Assistant', auto: 'Automatico', christmas: 'Natale', pellet: 'Pellet', wood: 'Legna', gas: 'Gas', natural: 'Naturale', purple: 'Viola', real: 'Segue la stufa', always: 'Sempre', never: 'Mai', amber: 'Ambra', cyan: 'Azzurro', target: 'Impostata', full: 'Completi', compact: 'Compatti', vertical: 'Verticale', horizontal: 'Orizzontale', it: 'Italiano', en: 'English' },
-  en: { round: 'Round', square: 'Square', classic: 'Classic with feet', black: 'Black', anthracite: 'Anthracite', grey: 'Grey', white: 'White', ivory: 'Ivory', red: 'Burgundy', brown: 'Brown', green: 'Green', blue: 'Blue', stone: 'Stone', custom: 'Custom', same: 'Same as cladding', slots: 'Slots', smooth: 'Smooth', tiles: 'Tiles', tall: 'Tall', wide: 'Wide', arch: 'Arch', right: 'Right', left: 'Left', none: 'None', transparent: 'Transparent', dark: 'Dark', room: 'Room', theme: 'Home Assistant theme', auto: 'Automatic', christmas: 'Christmas', pellet: 'Pellets', wood: 'Wood', gas: 'Gas', natural: 'Natural', purple: 'Purple', real: 'Follows the stove', always: 'Always', never: 'Never', amber: 'Amber', cyan: 'Light blue', target: 'Target', full: 'Full', compact: 'Compact', vertical: 'Vertical', horizontal: 'Horizontal', it: 'Italiano', en: 'English' }
+  it: { round: 'Tonda', slim: 'Tonda slanciata', steel: 'Acciaio', glass: 'Vetro lucido', knob: 'Pomello', square: 'Squadrata', classic: 'Classica con piedini', black: 'Nero', anthracite: 'Antracite', grey: 'Grigio', white: 'Bianco', ivory: 'Avorio', red: 'Bordeaux', brown: 'Marrone', green: 'Verde', blue: 'Blu', stone: 'Pietra', custom: 'Personalizzato', same: 'Come il rivestimento', slots: 'Fessure', smooth: 'Liscia', tiles: 'Piastrelle', tall: 'Verticale', wide: 'Largo', arch: 'Ad arco', right: 'Destra', left: 'Sinistra', none: 'Nessuno', transparent: 'Trasparente', dark: 'Scuro', room: 'Stanza', theme: 'Tema di Home Assistant', auto: 'Automatico', christmas: 'Natale', pellet: 'Pellet', wood: 'Legna', gas: 'Gas', natural: 'Naturale', purple: 'Viola', real: 'Segue la stufa', always: 'Sempre', never: 'Mai', amber: 'Ambra', cyan: 'Azzurro', target: 'Impostata', full: 'Completi', compact: 'Compatti', vertical: 'Verticale', horizontal: 'Orizzontale', it: 'Italiano', en: 'English', plain: 'Semplice', plate: 'Targhetta', engraved: 'Incisa', sans: 'Moderno', serif: 'Classico', script: 'Corsivo' },
+  en: { round: 'Round', slim: 'Slim round', steel: 'Steel', glass: 'Glossy glass', knob: 'Knob', square: 'Square', classic: 'Classic with feet', black: 'Black', anthracite: 'Anthracite', grey: 'Grey', white: 'White', ivory: 'Ivory', red: 'Burgundy', brown: 'Brown', green: 'Green', blue: 'Blue', stone: 'Stone', custom: 'Custom', same: 'Same as cladding', slots: 'Slots', smooth: 'Smooth', tiles: 'Tiles', tall: 'Tall', wide: 'Wide', arch: 'Arch', right: 'Right', left: 'Left', none: 'None', transparent: 'Transparent', dark: 'Dark', room: 'Room', theme: 'Home Assistant theme', auto: 'Automatic', christmas: 'Christmas', pellet: 'Pellets', wood: 'Wood', gas: 'Gas', natural: 'Natural', purple: 'Purple', real: 'Follows the stove', always: 'Always', never: 'Never', amber: 'Amber', cyan: 'Light blue', target: 'Target', full: 'Full', compact: 'Compact', vertical: 'Vertical', horizontal: 'Horizontal', it: 'Italiano', en: 'English', plain: 'Plain', plate: 'Plate', engraved: 'Engraved', sans: 'Modern', serif: 'Classic', script: 'Script' }
 };
 const DEF = {
-  language: 'auto', autodetect: true, shape: 'round', color: 'black', front_color: 'same', finish: 'slots', window_shape: 'tall', handle: 'right', show_pipe: true, brand: '', background: 'dark', decoration: 'none',
+  language: 'auto', autodetect: true, shape: 'round', color: 'black', front_color: 'same', top_color: 'same', front_style: 'auto', brand_style: 'plain', brand_font: 'sans', brand_size: 13, show_schedule: true, finish: 'slots', window_shape: 'tall', handle: 'right', show_pipe: true, brand: '', background: 'dark', decoration: 'none',
   fuel: 'pellet', flame_color: 'natural', flame_size: 100, flame_speed: 100, flame_mode: 'real', sparks: true, show_heat: true, show_smoke: true, glow: true, animations: true,
   display_color: 'amber', display_main: 'room', show_status: true, decimals: 1, scale: 100,
   layout: 'auto', controls: 'full', confirm: true, show_badges: true
 };
-const COLORS = { black: '#1b1c1f', anthracite: '#3a3d42', grey: '#85898f', white: '#e9e9e6', ivory: '#ddd0b4', red: '#6f1620', brown: '#5a3a28', green: '#2f4a3b', blue: '#24405f', stone: '#8b9490' };
+const COLORS = { black: '#1b1c1f', anthracite: '#3a3d42', grey: '#85898f', white: '#f4f4f1', ivory: '#ddd0b4', red: '#6f1620', brown: '#5a3a28', green: '#2f4a3b', blue: '#24405f', stone: '#8b9490' };
 const FLAMES = {
   natural: ['255,244,190', '255,205,80', '255,140,30', '225,70,15', '120,25,10'],
   blue: ['235,250,255', '150,215,255', '70,150,255', '35,80,220', '20,30,110'],
@@ -62,7 +64,8 @@ const BAD = ['unknown', 'unavailable', 'none', ''];
 const live = e => !!e && !BAD.includes(String(e.state).toLowerCase());
 const num = v => { const n = parseFloat(v); return Number.isFinite(n) ? n : null; };
 const dom = id => String(id).split('.')[0];
-const hexOk = c => /^#[0-9a-f]{6}$/i.test(c || '');
+const hex = c => Array.isArray(c) && c.length === 3 ? '#' + c.map(n => clamp(Math.round(+n) || 0, 0, 255).toString(16).padStart(2, '0')).join('') : /^#[0-9a-f]{6}$/i.test(c || '') ? c : null;
+const pick = (key, custom, dflt) => key === 'custom' ? hex(custom) || dflt : COLORS[key] || dflt;
 function mix(a, b, t) {
   const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), x = p(a), y = p(b);
   return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join('');
@@ -191,56 +194,68 @@ function makeFire(cv) {
 /* ───────────── Disegno / Drawing ───────────── */
 const GEO = {
   round: { win: { tall: [128, 268, 144, 208], wide: [104, 290, 192, 164], arch: [126, 262, 148, 214] } },
+  slim: { win: { tall: [143, 250, 114, 196], wide: [128, 268, 144, 156], arch: [140, 244, 120, 204] } },
   square: { win: { tall: [124, 262, 152, 216], wide: [98, 288, 204, 168], arch: [122, 258, 156, 220] } },
   classic: { win: { tall: [128, 256, 144, 196], wide: [98, 268, 204, 170], arch: [116, 250, 168, 204] } }
 };
 function drawStove(cfg, id) {
-  const base = cfg.color === 'custom' && hexOk(cfg.custom_color) ? cfg.custom_color : COLORS[cfg.color] || COLORS.black;
-  const front = cfg.front_color === 'same' ? base : cfg.front_color === 'custom' && hexOk(cfg.custom_front_color) ? cfg.custom_front_color : COLORS[cfg.front_color] || base;
-  const round = cfg.shape === 'round', classic = cfg.shape === 'classic', sh = GEO[cfg.shape] || GEO.round, w = sh.win[cfg.window_shape] || sh.win.tall;
-  const hi = c => mix(c, '#ffffff', lum(c) > .6 ? .35 : .22), lo = c => mix(c, '#000000', .55), line = mix(base, '#000000', .6), lite = mix(base, '#ffffff', .16);
-  const L = 50, Rr = 350, B = classic ? 540 : 588;
-  const arc = (y, d = 26) => round ? `M${L} ${y}A150 ${d} 0 0 0 ${Rr} ${y}` : `M${L} ${y}H${Rr}`;
-  const G = (n, c) => `<linearGradient id="${id}${n}" x1="0" x2="1"><stop offset="0" stop-color="${lo(c)}"/><stop offset=".13" stop-color="${mix(c, '#000000', .15)}"/><stop offset=".27" stop-color="${hi(c)}"/><stop offset=".45" stop-color="${c}"/><stop offset=".8" stop-color="${mix(c, '#000000', .25)}"/><stop offset="1" stop-color="${lo(c)}"/></linearGradient>`;
+  const base = pick(cfg.color, cfg.custom_color, COLORS.black), front = pick(cfg.front_color, cfg.custom_front_color, base), topc = pick(cfg.top_color, cfg.custom_top_color, base);
+  const hc = hex(cfg.handle_color), gc = hex(cfg.grille_color) || '#050506', frc = hex(cfg.frame_color) || '#0b0b0d', pc = hex(cfg.pipe_color);
+  const slim = cfg.shape === 'slim', round = cfg.shape === 'round' || slim, glassy = cfg.front_style === 'glass' || (slim && cfg.front_style !== 'steel'), classic = cfg.shape === 'classic', sh = GEO[cfg.shape] || GEO.round, w = sh.win[cfg.window_shape] || sh.win.tall;
+  const hi = c => mix(c, '#ffffff', lum(c) > .6 ? .35 : .22), lo = c => mix(c, '#000000', lum(c) > .6 ? .3 : .55), line = mix(base, '#000000', .6), lite = mix(base, '#ffffff', .16);
+  const L = slim ? 72 : 50, Rr = 400 - L, RX = 200 - L, B = classic ? 540 : 588;
+  const arc = (y, d = 26) => round ? `M${L} ${y}A${RX} ${d} 0 0 0 ${Rr} ${y}` : `M${L} ${y}H${Rr}`;
+  const G = (n, c) => `<linearGradient id="${id}${n}" x1="0" x2="1"><stop offset="0" stop-color="${lo(c)}"/><stop offset=".${lum(c) > .6 ? '05' : '13'}" stop-color="${mix(c, '#000000', lum(c) > .6 ? .06 : .15)}"/><stop offset=".27" stop-color="${hi(c)}"/><stop offset=".45" stop-color="${c}"/><stop offset=".8" stop-color="${mix(c, '#000000', lum(c) > .6 ? .05 : .25)}"/><stop offset="1" stop-color="${lo(c)}"/></linearGradient>`;
   const F = (n, c) => `<linearGradient id="${id}${n}" x1="0" x2=".25" y1="0" y2="1"><stop offset="0" stop-color="${hi(c)}"/><stop offset=".35" stop-color="${c}"/><stop offset="1" stop-color="${mix(c, '#000000', .3)}"/></linearGradient>`;
-  const g = round ? G : F, body = round ? `M${L} 130V${B}A150 26 0 0 0 ${Rr} ${B}V130Z` : `M${L} 130H${Rr}V${B}H${L}Z`;
-  const fx = round ? 94 : 84, fw = 400 - fx * 2;
+  const g = round ? G : F, body = round ? `M${L} 130V${B}A${RX} 26 0 0 0 ${Rr} ${B}V130Z` : `M${L} 130H${Rr}V${B}H${L}Z`;
+  const fx = slim ? 112 : round ? (glassy ? 80 : 94) : 84, fw = 400 - fx * 2;
   let deco = '';
   if (cfg.finish === 'slots') for (let y = 190; y < B - 20; y += 34) deco += `<path d="${arc(y)}" stroke="${line}" stroke-width="4"/><path d="${arc(y + 3)}" stroke="${lite}" stroke-width="1"/>`;
   if (cfg.finish === 'tiles') { for (const y of [285, 440]) deco += `<path d="${arc(y)}" stroke="${line}" stroke-width="3"/>`; }
   if (cfg.color === 'stone') for (let i = 0; i < 170; i++) { const x = (i * 73.7) % 300 + 50, y = (i * 131.3) % (B - 150) + 150; deco += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${1 + i % 3 * .6}" fill="${i % 2 ? '#ffffff' : '#000000'}" opacity=".13" stroke="none"/>`; }
-  let grille = ''; for (let i = 0; i < 6; i++) grille += `<path d="${round ? `M${fx + 14} ${182 + i * 9}A150 26 0 0 0 ${400 - fx - 14} ${182 + i * 9}` : `M${fx + 14} ${186 + i * 9}H${400 - fx - 14}`}" stroke="#050506" stroke-width="5"/>`;
-  const frontP = round ? `M${fx} ${130 + 18}V${B + 18}A150 26 0 0 0 ${400 - fx} ${B + 18}V${148}A150 26 0 0 1 ${fx} 148Z` : `M${fx} 144H${400 - fx}V${B - 14}H${fx}Z`;
-  const [wx, wy, ww, wh] = w, fr = 13, r = cfg.window_shape === 'arch' ? ww / 2 : 9;
+  let grille = '';
+  if (glassy) for (let i = 0; i < 4; i++) { const y = (round ? 158 : 160) + i * 13; grille += `<path d="${arc(y)}" stroke="${gc}" stroke-width="8"/><path d="${arc(y + 5.5)}" stroke="#fff" stroke-opacity=".34" stroke-width="1.6"/>`; }
+  else for (let i = 0; i < 6; i++) grille += `<path d="${round ? `M${fx + 14} ${182 + i * 9}A${RX} 26 0 0 0 ${400 - fx - 14} ${182 + i * 9}` : `M${fx + 14} ${186 + i * 9}H${400 - fx - 14}`}" stroke="${gc}" stroke-width="5"/>`;
+  const frontP = round ? `M${fx} ${130 + 18}V${B + 18}A${RX} 26 0 0 0 ${400 - fx} ${B + 18}V${148}A${RX} 26 0 0 1 ${fx} 148Z` : `M${fx} 144H${400 - fx}V${B - 14}H${fx}Z`;
+  const [wx, wy, ww, wh] = w, fr = glassy ? 7 : 13, r = cfg.window_shape === 'arch' ? ww / 2 : 9;
   const box = (x, y, a, b, q) => cfg.window_shape === 'arch' ? `M${x} ${y + b}V${y + a * .32}Q${x} ${y} ${x + a / 2} ${y}T${x + a} ${y + a * .32}V${y + b}Z` : `M${x + q} ${y}H${x + a - q}Q${x + a} ${y} ${x + a} ${y + q}V${y + b - q}Q${x + a} ${y + b} ${x + a - q} ${y + b}H${x + q}Q${x} ${y + b} ${x} ${y + b - q}V${y + q}Q${x} ${y} ${x + q} ${y}Z`;
   const hx = cfg.handle === 'left' ? wx - fr - 15 : wx + ww + fr + 5;
-  const top = round ? `<path d="M46 124A154 47 0 0 1 354 124V132A154 47 0 0 1 46 132Z" fill="${lo(base)}"/><ellipse cx="200" cy="124" rx="154" ry="47" fill="url(#${id}t)"/><ellipse cx="200" cy="124" rx="146" ry="42" fill="none" stroke="${lite}" stroke-width="1.2" opacity=".7"/>`
-    : `<path d="M76 78H324L356 134H44Z" fill="url(#${id}t)"/><path d="M44 134H356V144H44Z" fill="${lo(base)}"/><path d="M44 134H356" stroke="${lite}" stroke-width="1.5"/>`;
+  const top = round ? `<path d="M${L - 4} 124A${RX + 4} 47 0 0 0 ${Rr + 4} 124V132A${RX + 4} 47 0 0 1 ${L - 4} 132Z" fill="${lo(topc)}"/><ellipse cx="200" cy="124" rx="${RX + 4}" ry="47" fill="url(#${id}t)"/><ellipse cx="200" cy="124" rx="${RX - 4}" ry="42" fill="none" stroke="${mix(topc, '#ffffff', .16)}" stroke-width="1.2" opacity=".7"/>`
+    : `<path d="M76 78H324L356 134H44Z" fill="url(#${id}t)"/><path d="M44 134H356V144H44Z" fill="${lo(topc)}"/><path d="M44 134H356" stroke="${mix(topc, '#ffffff', .16)}" stroke-width="1.5"/>`;
   const feet = classic ? `<path d="M66 538q-4 40-24 62h22q22-20 34-62zM334 538q4 40 24 62h-22q-22-20-34-62z" fill="${lo(base)}"/>` : '';
   let xmas = '';
   const m = new Date(), md = (m.getMonth() + 1) * 100 + m.getDate();
   if (cfg.decoration === 'christmas' || (cfg.decoration === 'auto' && (md >= 1208 || md <= 106))) {
-    const pts = []; for (let i = 0; i <= 14; i++) { const u = i / 14, x = 50 + 300 * u, sag = Math.sin(u * Math.PI * 3) ** 2 * 15, y = (round ? 130 + 38 * Math.sqrt(Math.max(0, 1 - ((x - 200) / 150) ** 2)) : 142) + sag; pts.push([x, y]); }
+    const pts = []; for (let i = 0; i <= 14; i++) { const u = i / 14, x = L + RX * 2 * u, sag = Math.sin(u * Math.PI * 3) ** 2 * 15, y = (round ? 130 + 38 * Math.sqrt(Math.max(0, 1 - ((x - 200) / RX) ** 2)) : 142) + sag; pts.push([x, y]); }
     xmas = `<g fill="none"><path d="M${pts.map(p => p.map(n => n.toFixed(1)).join(' ')).join('L')}" stroke="#1f6b36" stroke-width="9" stroke-linejoin="round" stroke-dasharray="3 1.5"/><path d="M${pts.map(p => p.map(n => n.toFixed(1)).join(' ')).join('L')}" stroke="#3fa35c" stroke-width="4" stroke-linejoin="round" stroke-dasharray="2 3"/></g>` + pts.map((p, i) => `<circle class="led" style="animation-delay:${-(i * .37) % 2}s" cx="${p[0].toFixed(1)}" cy="${(p[1] + 4).toFixed(1)}" r="4.2" fill="${['#ff4b4b', '#ffd34b', '#4bb8ff', '#6dff8f'][i % 4]}"/>`).join('');
   }
+  let label = ''; const b1 = String(cfg.brand || '').trim(), b2 = String(cfg.model || '').trim();
+  if (b1 || b2) {
+    const col = hex(cfg.brand_color) || (lum(front) > .5 ? '#2c2d30' : '#d3d6dc'), fnt = { serif: 'Georgia,\'Times New Roman\',serif', script: '\'Snell Roundhand\',\'Dancing Script\',\'Segoe Script\',cursive', sans: 'inherit' }[cfg.brand_font] || 'inherit', max = fw - 30;
+    const fit = (t, z) => Math.min(z, max / (t.length * .76)), z1 = fit(b1 || 'x', clamp(+cfg.brand_size || 13, 7, 22)), z2 = fit(b2 || 'x', clamp(+cfg.brand_size || 13, 7, 22) * .8), yc = classic ? 512 : slim ? 560 : round ? 580 : 552, two = b1 && b2;
+    const tx = (t, y, z, w) => `<text x="200" y="${y.toFixed(1)}" text-anchor="middle" font-size="${z.toFixed(1)}" letter-spacing="${(z * .13).toFixed(1)}" font-weight="${w}" font-family="${fnt}" ${cfg.brand_style === 'engraved' ? `fill="${mix(front, '#000000', .6)}" style="text-shadow:0 1px 0 #ffffff55"` : `fill="${cfg.brand_style === 'plate' && !hex(cfg.brand_color) ? '#222' : col}"`}>${esc(t)}</text>`;
+    const wd = Math.min(max, Math.max(b1.length * z1, b2.length * z2) * .78) + 18, hg = (two ? z1 + z2 : b1 ? z1 : z2) * 1.25 + 8;
+    label = (cfg.brand_style === 'plate' ? `<rect x="${200 - wd / 2}" y="${yc - hg / 2}" width="${wd}" height="${hg}" rx="4" fill="url(#${id}m)" stroke="#0006"/>` : '') + (two ? tx(b1, yc - 1, z1, 600) + tx(b2, yc + z2 * 1.2, z2, 400) : tx(b1 || b2, yc + z1 * .35, b1 ? z1 : z2, 600));
+  }
   const svg = `<svg viewBox="0 0 400 640" aria-hidden="true"><defs>${g('b', base)}${g('f', front)}
-    <linearGradient id="${id}t" x1="0" x2="1" y1="0" y2=".6"><stop offset="0" stop-color="${mix(base, '#000000', .25)}"/><stop offset=".4" stop-color="${hi(base)}"/><stop offset="1" stop-color="${mix(base, '#000000', .4)}"/></linearGradient>
-    <linearGradient id="${id}p" x1="0" x2="1"><stop offset="0" stop-color="#0c0c0e"/><stop offset=".3" stop-color="#5a5d63"/><stop offset=".6" stop-color="#26272b"/><stop offset="1" stop-color="#08080a"/></linearGradient>
-    <linearGradient id="${id}h" x1="0" x2="1"><stop offset="0" stop-color="#777"/><stop offset=".4" stop-color="#f2f2f2"/><stop offset="1" stop-color="#5a5a5a"/></linearGradient>
+    <linearGradient id="${id}t" x1="0" x2="1" y1="0" y2=".6"><stop offset="0" stop-color="${mix(topc, '#000000', .25)}"/><stop offset=".4" stop-color="${hi(topc)}"/><stop offset="1" stop-color="${mix(topc, '#000000', .4)}"/></linearGradient>
+    <linearGradient id="${id}p" x1="0" x2="1"><stop offset="0" stop-color="${pc ? lo(pc) : '#0c0c0e'}"/><stop offset=".3" stop-color="${pc ? hi(pc) : '#5a5d63'}"/><stop offset=".6" stop-color="${pc || '#26272b'}"/><stop offset="1" stop-color="${pc ? lo(pc) : '#08080a'}"/></linearGradient>
+    <linearGradient id="${id}h" x1="0" x2="1"><stop offset="0" stop-color="${hc ? lo(hc) : '#777'}"/><stop offset=".4" stop-color="${hc ? hi(hc) : '#f2f2f2'}"/><stop offset="1" stop-color="${hc ? lo(hc) : '#5a5a5a'}"/></linearGradient>
+    <linearGradient id="${id}m" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#8f9297"/><stop offset=".5" stop-color="#eceef0"/><stop offset="1" stop-color="#8a8d92"/></linearGradient>
     <radialGradient id="${id}s"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
     <clipPath id="${id}c"><path d="${body}"/></clipPath><clipPath id="${id}g"><path d="${frontP}"/></clipPath></defs>
-    <ellipse cx="200" cy="${classic ? 602 : 607}" rx="190" ry="24" fill="url(#${id}s)"/>
+    <ellipse cx="200" cy="${classic ? 602 : 607}" rx="${RX + 40}" ry="24" fill="url(#${id}s)"/>
     ${cfg.show_pipe !== false ? `<rect x="176" y="-4" width="48" height="104" fill="url(#${id}p)"/><rect x="171" y="38" width="58" height="9" rx="3" fill="url(#${id}p)"/>` : ''}
     ${feet}<path d="${body}" fill="url(#${id}b)"/><g clip-path="url(#${id}c)" fill="none">${deco}</g>
     <path d="${frontP}" fill="url(#${id}f)"/><path d="M${fx} 146V${B + (round ? 17 : -14)}M${400 - fx} 146V${B + (round ? 17 : -14)}" stroke="#000" stroke-opacity=".55" stroke-width="2.5"/>
-    <g fill="none" stroke-linecap="round">${grille}</g>
-    <g clip-path="url(#${id}g)" fill="none"><path d="${arc(classic ? 496 : 520)}" stroke="#000" stroke-opacity=".6" stroke-width="3"/><path d="${arc(classic ? 499 : 523)}" stroke="#fff" stroke-opacity=".12" stroke-width="1.2"/></g>
+    <g fill="none" ${glassy ? `clip-path="url(#${id}g)"` : 'stroke-linecap="round"'}>${grille}</g>${glassy ? `<g clip-path="url(#${id}g)"><path d="M${fx + fw * .1} 130L${fx + fw * .24} 130V640H${fx + fw * .1}Z" fill="#fff" opacity=".13"/><path d="M${fx + fw * .27} 130H${fx + fw * .3}V640H${fx + fw * .27}Z" fill="#fff" opacity=".07"/><path d="M${fx + fw * .93} 130H${fx + fw * .97}V640H${fx + fw * .93}Z" fill="#fff" opacity=".1"/></g>` : ''}${round ? `<path d="${arc(B - 2)}" fill="none" stroke="#0a0a0b" stroke-width="7"/>` : ''}
+    ${glassy ? '' : `<g clip-path="url(#${id}g)" fill="none"><path d="${arc(classic ? 496 : 520)}" stroke="#000" stroke-opacity=".6" stroke-width="3"/><path d="${arc(classic ? 499 : 523)}" stroke="#fff" stroke-opacity=".12" stroke-width="1.2"/></g>`}
     ${top}
-    <path d="${box(wx - fr, wy - fr, ww + fr * 2, wh + fr * 2, 13)}" fill="#0b0b0d" stroke="#3b3c40" stroke-width="1.5"/>
-    ${cfg.handle !== 'none' ? `<rect x="${hx}" y="${wy + wh * .3}" width="10" height="${wh * .42}" rx="5" fill="url(#${id}h)"/>` : ''}
-    ${cfg.brand ? `<text x="200" y="${classic ? 520 : round ? 582 : 552}" text-anchor="middle" font-size="13" letter-spacing="3" fill="${lum(front) > .5 ? '#333' : '#c9ccd2'}" font-family="inherit">${esc(cfg.brand)}</text>` : ''}
+    <path d="${box(wx - fr, wy - fr, ww + fr * 2, wh + fr * 2, 13)}" fill="${frc}" stroke="${mix(frc, '#ffffff', .2)}" stroke-width="1.5"/>
+    ${cfg.handle === 'knob' ? `<rect x="${wx + ww + fr + 3}" y="${wy + wh * .42}" width="10" height="17" rx="4" fill="${hc || '#060607'}" stroke="#fff" stroke-opacity=".3"/>` : cfg.handle !== 'none' ? `<rect x="${hx}" y="${wy + wh * .3}" width="10" height="${wh * .42}" rx="5" fill="url(#${id}h)"/>` : ''}
+    ${label}
     ${xmas}</svg>`;
-  return { svg, win: w, arch: cfg.window_shape === 'arch' };
+  return { svg, win: w, slim, arch: cfg.window_shape === 'arch' };
 }
 
 const CSS = `
@@ -272,7 +287,7 @@ button:disabled{opacity:.4;cursor:default}
 .lcd b{font-size:9.4cqi;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.lcd b small{font-size:.5em;vertical-align:.55em}
 .lcd span{font-size:3.35cqi;margin-top:1.1cqi;max-width:88%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.95}
 .lcd.dim{opacity:.72;text-shadow:none}.lcd.err{animation:bk 1.4s infinite}
-.vent{left:25%;width:50%;top:28%;height:9.5%}
+.vent{left:25%;width:50%;top:25%;height:11.5%}
 .pipe{left:41%;width:18%;top:0;height:13%}
 .drawer{left:25%;width:50%;top:82%;height:10%}
 .heat{position:absolute;left:28%;width:44%;top:18%;height:13%;pointer-events:none;z-index:1;opacity:0;transition:opacity 1s}
@@ -285,7 +300,7 @@ button:disabled{opacity:.4;cursor:default}
 .tag{position:absolute;z-index:3;display:flex;align-items:center;gap:4px;padding:5px 9px;border-radius:99px;background:#0d121dd9;border:1px solid #ffffff1f;color:#fff;font-size:12px;font-weight:600;white-space:nowrap;--mdc-icon-size:15px;min-height:28px;box-sizing:border-box}
 .tag ha-icon{color:var(--ac)}
 .t-smoke{right:0;top:3.5%}.t-pel{left:0;top:3.5%}.t-fan{right:0;top:30%}.t-pow{left:0;top:45%}.t-wat{left:0;top:30%}
-.lev{left:50%;transform:translateX(-50%);bottom:14%;gap:4px;border:0;background:none}.lev i{width:9px;height:9px;border-radius:50%;background:#ffffff2e}.lev i.on{background:var(--ac);box-shadow:0 0 7px var(--ac)}
+.lev{left:50%;transform:translateX(-50%);bottom:var(--lb,14%);gap:4px;border:0;background:none}.lev i{width:9px;height:9px;border-radius:50%;background:#ffffff2e}.lev i.on{background:var(--ac);box-shadow:0 0 7px var(--ac)}
 .panel{display:flex;flex-direction:column;gap:10px;min-width:0}
 .box{background:#ffffff10;border-radius:18px;padding:12px}
 .bg-theme .box,.bg-theme .bt{background:rgba(127,127,127,.14)}.bg-transparent .box{background:#141a28e6}.bg-room .box{background:#17120ecc}
@@ -312,7 +327,7 @@ dialog::backdrop{background:#000a;backdrop-filter:blur(3px)}
 .sheet{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,480px);max-height:88%;overflow:auto;box-sizing:border-box;background:linear-gradient(170deg,#252e43,#121722);border-radius:26px 26px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom));font-family:var(--ha-font-family-body,var(--paper-font-body1_-_font-family,Roboto,sans-serif))}
 @media(min-width:700px) and (min-height:560px){.sheet{bottom:auto;top:50%;transform:translate(-50%,-50%);border-radius:26px;padding-bottom:22px}}
 .tabs{display:flex;gap:5px;margin:14px 0 16px;background:#0004;border-radius:15px;padding:4px}
-.tabs button{flex:1;height:42px;border-radius:12px;font-size:13px;font-weight:600;opacity:.75}.tabs button.on{background:#ffffff1f;opacity:1}
+.tabs button{flex:1 1 auto;padding:0 4px;height:42px;border-radius:12px;font-size:13px;font-weight:600;opacity:.75}.tabs button.on{background:#ffffff1f;opacity:1}
 .dial{display:flex;align-items:center;justify-content:center;gap:22px;margin:8px 0 4px}.dial .rnd{width:62px;height:62px;--mdc-icon-size:30px}
 .dial .v{font-size:58px;font-weight:700;min-width:140px;text-align:center;font-variant-numeric:tabular-nums}.dial .v small{font-size:.45em}
 input[type=range]{width:100%;height:34px;accent-color:var(--ac);margin:8px 0;touch-action:pan-x}
@@ -320,6 +335,11 @@ input[type=range]{width:100%;height:34px;accent-color:var(--ac);margin:8px 0;tou
 .li{display:flex;width:100%;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid #ffffff14;text-align:left;font-size:15px;min-height:46px;box-sizing:border-box;--mdc-icon-size:21px}
 .li ha-icon{color:var(--ac)}.li span{flex:1}.li b{font-weight:600}
 .ask{text-align:center;padding:8px 0}.ask h3{margin:8px 0;font-size:20px}.ask p{opacity:.8;font-size:14px;line-height:1.45}.ask .btns{margin-top:18px}
+.au{display:flex;align-items:center;gap:10px;min-height:46px;border-bottom:1px solid #8884}.au:last-child{border:0}.aun{flex:1;min-width:0;display:flex;align-items:center;gap:9px;text-align:left;font-size:14px;font-weight:500;min-height:44px;--mdc-icon-size:19px}.aun ha-icon{color:var(--ac);flex:none}
+.sw{width:46px;height:27px;border-radius:99px;background:#8888;position:relative;flex:none;transition:background .2s}.sw i{position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:transform .2s}.sw.on{background:var(--ac)}.sw.on i{transform:translateX(19px)}
+.rnd.sm{width:38px;height:38px;--mdc-icon-size:21px}.fr{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px}.ck{display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer}.ck input{width:21px;height:21px;accent-color:var(--ac);flex:none;margin:0}
+input[type=time]{background:#ffffff14;color:#fff;border:0;border-radius:12px;height:44px;padding:0 12px;font:inherit;font-size:18px;font-weight:600;color-scheme:dark}input[type=time]:disabled{opacity:.35}
+.mini{display:flex;align-items:center;gap:8px}.mini button{width:42px;height:42px;border-radius:50%;background:#ffffff1a;font-size:22px}.mini b{min-width:52px;text-align:center;font-size:17px}
 .toast{color:#ff8f86;font-size:13px;text-align:center}
 .noan *{animation:none!important}
 @media(prefers-reduced-motion:reduce){.heat i,.smk i,.led,.busy .pill i{animation:none}}
@@ -331,7 +351,7 @@ class StovePlusCard extends HTMLElement {
     const R = this.shadowRoot;
     R.addEventListener('click', e => { if (e.target.tagName === 'DIALOG') return this._closeDlg(); const b = e.composedPath().find(n => n.dataset && n.dataset.a); if (b && !b.disabled) this._act(b.dataset.a, b.dataset.v); });
     R.addEventListener('input', e => { if (e.target.type !== 'range') return; this._drag = true; const v = R.querySelector('.dial .v'); if (v) v.innerHTML = this._n(+e.target.value, e.target.dataset.r === 'target' ? this._c.decimals : 0) + `<small>${esc(e.target.dataset.u || '')}</small>`; });
-    R.addEventListener('change', e => { if (e.target.type !== 'range') return; this._drag = false; e.target.dataset.r === 'target' ? this._setTarget(+e.target.value, true) : this._act(e.target.dataset.r, e.target.value); });
+    R.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.f; if (k && this._f) { if (e.target.type === 'checkbox') { this._f[k] = e.target.checked; this._sheet(this._data(), true); } else this._f[k] = e.target.value; return; } if (e.target.type !== 'range') return; this._drag = false; e.target.dataset.r === 'target' ? this._setTarget(+e.target.value, true) : this._act(e.target.dataset.r, e.target.value); });
   }
   static getStubConfig(hass) {
     const c = Object.keys((hass && hass.states) || {}).filter(e => dom(e) === 'climate');
@@ -344,14 +364,17 @@ class StovePlusCard extends HTMLElement {
     const n = (name, min, max, step, unit) => ({ name, selector: { number: { min, max, step, mode: 'slider', unit_of_measurement: unit } } });
     const ent = (name, ...domain) => ({ name, selector: { entity: { domain } } });
     const grid = schema => ({ type: 'grid', name: '', schema }), exp = (name, icon, schema) => ({ type: 'expandable', name, title: LBL[l][name], icon, flatten: true, schema });
+    const rgb = name => ({ name, selector: { color_rgb: {} } });
     const cols = ['black', 'anthracite', 'grey', 'white', 'ivory', 'red', 'brown', 'green', 'blue', 'stone', 'custom'];
     return {
       schema: [
         ent('entity', 'climate', 'water_heater'), grid([text('name'), sel('language', 'auto', 'it', 'en')]),
-        exp('_look', 'mdi:palette', [grid([sel('shape', 'round', 'square', 'classic'), sel('finish', 'slots', 'smooth', 'tiles'), sel('color', ...cols), text('custom_color'), sel('front_color', 'same', ...cols), text('custom_front_color'), sel('window_shape', 'tall', 'wide', 'arch'), sel('handle', 'right', 'left', 'none'), sel('background', 'dark', 'transparent', 'room', 'theme', 'custom'), text('custom_background'), sel('decoration', 'none', 'auto', 'christmas'), text('brand'), bool('show_pipe')]), n('scale', 50, 100, 5, '%')]),
+        exp('_look', 'mdi:palette', [grid([sel('shape', 'round', 'slim', 'square', 'classic'), sel('finish', 'slots', 'smooth', 'tiles'), sel('front_style', 'auto', 'steel', 'glass'), sel('color', ...cols), rgb('custom_color'), sel('front_color', 'same', ...cols), rgb('custom_front_color'), sel('top_color', 'same', ...cols), rgb('custom_top_color'), sel('window_shape', 'tall', 'wide', 'arch'), sel('handle', 'right', 'left', 'knob', 'none'), sel('background', 'dark', 'transparent', 'room', 'theme', 'custom'), text('custom_background'), sel('decoration', 'none', 'auto', 'christmas'), bool('show_pipe')]), n('scale', 50, 100, 5, '%')]),
+        exp('_brand', 'mdi:label', [grid([text('brand'), text('model'), sel('brand_style', 'plain', 'plate', 'engraved'), sel('brand_font', 'sans', 'serif', 'script'), rgb('brand_color')]), n('brand_size', 7, 22, 1, 'px')]),
+        exp('_parts', 'mdi:format-paint', [grid(['handle_color', 'frame_color', 'grille_color', 'pipe_color', 'glass_color'].map(rgb))]),
         exp('_fire', 'mdi:fire', [grid([sel('fuel', 'pellet', 'wood', 'gas'), sel('flame_color', 'natural', 'blue', 'green', 'purple'), sel('flame_mode', 'real', 'always', 'never')]), n('flame_size', 50, 130, 5, '%'), n('flame_speed', 40, 180, 10, '%'), grid([bool('sparks'), bool('show_heat'), bool('show_smoke'), bool('glow'), bool('animations')])]),
         exp('_disp', 'mdi:clock-digital', [grid([sel('display_color', 'amber', 'white', 'cyan', 'green', 'red'), sel('display_main', 'room', 'target'), { name: 'decimals', selector: { number: { min: 0, max: 1, mode: 'box' } } }, bool('show_status')])]),
-        exp('_ctl', 'mdi:gesture-tap-button', [grid([sel('layout', 'auto', 'vertical', 'horizontal'), sel('controls', 'full', 'compact', 'none'), text('accent_color'), ...['step', 'min_temp', 'max_temp'].map(k => ({ name: k, selector: { number: { min: k === 'step' ? .1 : 0, max: k === 'step' ? 5 : 90, step: .1, mode: 'box' } } })), bool('confirm'), bool('show_badges')])]),
+        exp('_ctl', 'mdi:gesture-tap-button', [grid([sel('layout', 'auto', 'vertical', 'horizontal'), sel('controls', 'full', 'compact', 'none'), rgb('accent_color'), ...['step', 'min_temp', 'max_temp'].map(k => ({ name: k, selector: { number: { min: k === 'step' ? .1 : 0, max: k === 'step' ? 5 : 90, step: .1, mode: 'box' } } })), bool('confirm'), bool('show_badges'), bool('show_schedule')])]),
         exp('_ent', 'mdi:format-list-bulleted', [bool('autodetect'), ent('power', 'switch', 'input_boolean'), ent('status', 'sensor', 'input_select', 'select'), ent('power_level', 'number', 'select', 'input_number', 'input_select', 'sensor'), ent('fan', 'select', 'number', 'fan', 'input_number', 'input_select'), ent('eco', 'switch', 'input_boolean'), ent('chrono', 'switch', 'input_boolean'), ent('room_temperature', 'sensor'), ent('target_temperature', 'number', 'input_number'), ent('smoke_temperature', 'sensor'), ent('smoke_fan', 'sensor'), ent('water_temperature', 'sensor'), ent('pellet_level', 'sensor'), ent('pump', 'binary_sensor'), { name: 'extra', selector: { entity: { multiple: true } } }])
       ],
       computeLabel: s => LBL[l][s.name] || s.title || s.name
@@ -365,6 +388,7 @@ class StovePlusCard extends HTMLElement {
   getGridOptions() { return { columns: 12, min_columns: 6, rows: 'auto' }; }
   set hass(h) {
     const old = this._hass; this._hass = h; if (!this._c) return;
+    if (old && Object.keys(old.states).length !== Object.keys(h.states).length) this._relT = 0;
     if (!this._e || !old || old.entities !== h.entities || Object.keys(old.states).length !== Object.keys(h.states).length) this._e = null;
     if (!this._built || !this._e || this._watch().some(id => old.states[id] !== h.states[id])) this._render();
   }
@@ -378,12 +402,88 @@ class StovePlusCard extends HTMLElement {
   disconnectedCallback() { this._ro?.disconnect(); this._io?.disconnect(); document.removeEventListener('visibilitychange', this._vh); this._fire?.stop(); clearTimeout(this._tt); this._closeDlg(); this._built = false; }
 
   /* ── Dati / Data ── */
-  _watch() { const x = this._c.extra; return [this._c.entity, ...Object.values(this._e || {}), ...(Array.isArray(x) ? x.map(i => i.entity || i) : [])].filter(Boolean); }
+  _watch() { const x = this._c.extra; return [this._c.entity, ...Object.values(this._e || {}), ...this._autos().map(a => a.id), ...(Array.isArray(x) ? x.map(i => i.entity || i) : [])].filter(Boolean); }
   get T() { const l = this._c.language; return TXT[l === 'auto' || !TXT[l] ? ((this._hass?.locale?.language || this._hass?.language || 'en').startsWith('it') ? 'it' : 'en') : l]; }
   get _loc() { return this._hass?.locale?.language || this._hass?.language || 'en'; }
   _s(role) { const id = this._e[role]; return id ? this._hass.states[id] : undefined; }
   _fmt(e) { return !live(e) ? '–' : this._hass.formatEntityState ? this._hass.formatEntityState(e) : e.state + (e.attributes.unit_of_measurement ? ' ' + e.attributes.unit_of_measurement : ''); }
   _n(v, d = this._c.decimals) { return v === null ? '–' : v.toLocaleString(this._loc, { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  /* ── Programmazione / Schedules: vere automazioni di Home Assistant ── */
+  get _slug() { return String(this._c.entity || this._c.power || 'stove').split('.')[1].toLowerCase().replace(/[^a-z0-9_]/g, '_'); }
+  _autos() {
+    if (!this._hass || this._c.show_schedule === false) return []; const pre = 'stove_plus_' + this._slug + '_', out = [], S = this._hass.states;
+    for (const id in S) if (id.startsWith('automation.')) { const own = String(S[id].attributes.id || '').startsWith(pre); if (own || (this._rel || []).includes(id)) out.push({ id, uid: S[id].attributes.id, own, on: S[id].state === 'on', dead: S[id].state === 'unavailable', name: S[id].attributes.friendly_name || id }); }
+    return out.sort((a, b) => b.own - a.own || a.name.localeCompare(b.name));
+  }
+  async _related() {
+    if (!this._hass?.callWS || this._c.show_schedule === false || Date.now() - (this._relT || 0) < 60000) return; this._relT = Date.now();
+    const ids = [...new Set([this._c.entity, ...['power', 'power_level', 'fan', 'eco', 'chrono', 'status'].map(k => this._e && this._e[k])].filter(Boolean))], set = new Set();
+    await Promise.all(ids.map(async id => { try { ((await this._hass.callWS({ type: 'search/related', item_type: 'entity', item_id: id })).automation || []).forEach(a => set.add(a)); } catch (e) { /* non disponibile / not available */ } }));
+    const n = [...set].sort(); if (n.join() !== (this._rel || []).join()) { this._rel = n; this._render(); }
+  }
+  _dayTxt(days) { const o = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'], n = i => new Date(2024, 0, 1 + i).toLocaleDateString(this._loc, { weekday: 'short' }).replace('.', ''), x = o.map((d, i) => days.includes(d) ? i : -1).filter(i => i >= 0); if (x.length === 7) return this.T.every; return x.length > 2 && x[x.length - 1] - x[0] === x.length - 1 ? `${n(x[0])}–${n(x[x.length - 1])}` : x.map(n).join(' '); }
+  _shift(days, k) { const o = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']; return days.map(d => o[(o.indexOf(d) + k + 7) % 7]).sort((a, b) => o.indexOf(a) - o.indexOf(b)); }
+  _toAuto(f) {
+    const T = this.T, c = this._c, e = this._e, act = [], trg = [], ch = [];
+    const sw = on => e.power ? { action: `${dom(e.power)}.turn_${on ? 'on' : 'off'}`, target: { entity_id: e.power } } : dom(c.entity) === 'water_heater' ? { action: `water_heater.turn_${on ? 'on' : 'off'}`, target: { entity_id: c.entity } } : { action: 'climate.set_hvac_mode', target: { entity_id: c.entity }, data: { hvac_mode: on ? 'heat' : 'off' } };
+    if (f.useOn) {
+      trg.push({ trigger: 'time', at: f.on + ':00', id: 'stove_on' }); act.push(sw(true));
+      if (f.useT) act.push(e.target_temperature ? { action: `${dom(e.target_temperature)}.set_value`, target: { entity_id: e.target_temperature }, data: { value: f.temp } } : { action: `${dom(c.entity)}.set_temperature`, target: { entity_id: c.entity }, data: { temperature: f.temp } });
+      if (f.power !== '') { const D = dom(e.power_level); act.push(/select/.test(D) ? { action: `${D}.select_option`, target: { entity_id: e.power_level }, data: { option: f.power } } : { action: `${D}.set_value`, target: { entity_id: e.power_level }, data: { value: +f.power } }); }
+      const cond = [{ condition: 'trigger', id: 'stove_on' }, { condition: 'time', weekday: f.days }];
+      if (f.cold && f.useT) cond.push(e.room_temperature ? { condition: 'numeric_state', entity_id: e.room_temperature, below: f.temp } : { condition: 'numeric_state', entity_id: c.entity, attribute: 'current_temperature', below: f.temp });
+      ch.push({ conditions: cond, sequence: act });
+    }
+    if (f.useOff) { trg.push({ trigger: 'time', at: f.off + ':00', id: 'stove_off' }); ch.push({ conditions: [{ condition: 'trigger', id: 'stove_off' }, { condition: 'time', weekday: f.useOn && f.off < f.on ? this._shift(f.days, 1) : f.days }], sequence: [sw(false)] }); }
+    const nm = c.name || (c.entity && this._hass.states[c.entity]?.attributes.friendly_name) || 'Stove';
+    return { alias: `${nm} · ${f.useOn ? '🔥 ' + f.on : ''}${f.useOn && f.useOff ? ' → ' : ''}${f.useOff ? '⏻ ' + f.off : ''} · ${this._dayTxt(f.days)}`, description: T.desc2, triggers: trg, conditions: [], actions: [{ choose: ch }], mode: 'queued' };
+  }
+  _fromAuto(a) {
+    try {
+      const f = this._blank(); f.useOn = f.useOff = f.useT = f.cold = false; f.power = ''; f.days = null;
+      const tr = a.triggers || [], ch = a.actions[0].choose; if (a.actions.length !== 1 || (a.conditions || []).length || !tr.length || tr.length !== ch.length) return null;
+      for (const t of tr) { const k = { stove_on: 'On', stove_off: 'Off' }[t.id]; if (!k || t.trigger !== 'time' || !/^\d\d:\d\d(:00)?$/.test(t.at)) return null; f['use' + k] = true; f[k.toLowerCase()] = t.at.slice(0, 5); }
+      for (const b of ch) {
+        const id = b.conditions[0].id, days = b.conditions[1].weekday;
+        if (id === 'stove_on') { f.days = days; f.cold = b.conditions.length > 2; for (const s of b.sequence.slice(1)) { if (s.data.temperature !== undefined || s.target.entity_id === this._e.target_temperature) { f.useT = true; f.temp = s.data.temperature ?? s.data.value; } else f.power = String(s.data.value ?? s.data.option); } }
+        else if (!f.days) f.days = f.useOn && f.off < f.on ? this._shift(days, -1) : days;
+      }
+      const same = x => JSON.stringify([x.triggers, x.actions]); f.days = [...f.days]; return same(this._toAuto(f)) === same(a) ? f : null;
+    } catch (e) { return null; }
+  }
+  _blank() { const d = this._data(); return { uid: null, useOn: true, on: '06:30', useOff: true, off: '22:00', days: ['mon', 'tue', 'wed', 'thu', 'fri'], useT: d.target !== null, temp: d.target ?? 20, power: '', cold: false, err: '' }; }
+  async _editAuto(uid) {
+    if (!uid) this._f = this._blank();
+    else { try { const f = this._fromAuto(await this._hass.callApi('GET', `config/automation/config/${encodeURIComponent(uid)}`)); if (f) { f.uid = uid; this._f = f; } else { this._note = this.T.custom; } } catch (e) { this._note = this.T.failed; } }
+    this._sheet(this._data(), true);
+  }
+  async _saveAuto() {
+    const f = this._f, T = this.T; if (!f || f.busy) return; f.err = '';
+    if ((!f.useOn && !f.useOff) || !f.days.length || (f.useOn && !f.on) || (f.useOff && !f.off)) f.err = T.needOne; else if (f.useOn && f.useOff && f.on === f.off) f.err = T.sameT;
+    if (!f.err) { f.busy = true; try { await this._hass.callApi('POST', `config/automation/config/${f.uid || 'stove_plus_' + this._slug + '_' + Date.now()}`, this._toAuto(f)); this._f = null; this._relT = 0; } catch (e) { f.err = T.failed + (e?.body?.message ? ': ' + e.body.message : ''); } f.busy = false; }
+    this._sheet(this._data(), true);
+  }
+  async _delAuto(uid) { try { await this._hass.callApi('DELETE', `config/automation/config/${encodeURIComponent(uid)}`); this._f = null; } catch (e) { this._note = this.T.failed; } this._ask = null; this._sheet(this._data(), true); }
+  _goto(uid) { this._closeDlg(); history.pushState(null, '', `/config/automation/edit/${encodeURIComponent(uid)}`); window.dispatchEvent(new CustomEvent('location-changed', { detail: { replace: false } })); }
+  _autoRow(a, adm) { return `<div class="au"><button class="aun" data-a="${a.own && adm ? 'aedit' : adm && a.uid ? 'aopen' : 'more'}" data-v="${esc(a.own && adm ? a.uid : adm && a.uid ? a.uid : a.id)}"><ha-icon icon="mdi:${a.own ? 'clock-outline' : 'robot'}"></ha-icon><span>${esc(a.own ? a.name.split(' · ').slice(1).join(' · ') || a.name : a.name)}</span></button><button class="sw ${a.on ? 'on' : ''}" role="switch" aria-checked="${a.on}" aria-label="${esc(a.name)}" data-a="atog" data-v="${esc(a.id)}" ${a.dead ? 'disabled' : ''}><i></i></button></div>`; }
+  _schedTab(d) {
+    const T = this.T, adm = this._hass.user?.is_admin !== false && !!this._hass.callApi, f = this._f;
+    if (f) {
+      const dl = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'], ck = (k, t) => `<label class="ck"><input type="checkbox" data-f="${k}" ${f[k] ? 'checked' : ''}><span>${t}</span></label>`;
+      return `<div class="cap" style="font-size:15px;opacity:1;font-weight:600">${f.uid ? T.edit : T.newS}</div>
+        <div class="fr">${ck('useOn', T.onAt)}<input type="time" data-f="on" aria-label="${T.onAt}" value="${f.on}" ${f.useOn ? '' : 'disabled'}></div><div class="fr">${ck('useOff', T.offAt)}<input type="time" data-f="off" aria-label="${T.offAt}" value="${f.off}" ${f.useOff ? '' : 'disabled'}></div>
+        <div class="cap" style="margin-top:12px">${T.days}</div><div class="seg">${dl.map((x, i) => `<button data-a="fday" data-v="${x}" class="${f.days.includes(x) ? 'on' : ''}" aria-pressed="${f.days.includes(x)}">${new Date(2024, 0, 1 + i).toLocaleDateString(this._loc, { weekday: 'short' }).slice(0, 3)}</button>`).join('')}</div>
+        ${f.useOn ? (d.target !== null ? `<div class="fr" style="margin-top:12px">${ck('useT', T.setT)}${f.useT ? `<div class="mini"><button data-a="ftemp" data-v="-1" aria-label="−">−</button><b>${this._n(+f.temp)}°</b><button data-a="ftemp" data-v="1" aria-label="+">+</button></div>` : ''}</div>${f.useT ? `<div class="fr">${ck('cold', T.cold)}</div>` : ''}` : '') + (d.power && d.power.opts && !d.power.ro ? `<div class="cap" style="margin-top:12px">${T.setP}</div><div class="seg"><button data-a="fpow" data-v="" style="flex:2" class="${f.power === '' ? 'on' : ''}">${T.keep}</button>${d.power.opts.map(o => `<button data-a="fpow" data-v="${esc(o)}" class="${o === f.power ? 'on' : ''}">${esc(o)}</button>`).join('')}</div>` : '') + `<div class="sub" style="margin:14px 0 0;font-size:12.5px;text-align:left">⚠️ ${T.safe}</div>` : ''}
+        ${f.err ? `<div class="toast" style="margin-top:10px">⚠️ ${esc(f.err)}</div>` : ''}<div class="btns" style="margin-top:16px"><button class="bt" data-a="fcancel">${T.cancel}</button>${f.uid ? `<button class="bt" data-a="adel" data-v="${esc(f.uid)}"><ha-icon icon="mdi:delete-outline"></ha-icon>${T.del}</button>` : ''}<button class="bt on" data-a="fsave">${T.save}</button></div>`;
+    }
+    const all = this._autos(), own = all.filter(a => a.own), oth = all.filter(a => !a.own); let b = '';
+    if (own.length) b += `<div class="cap">${T.own}</div>${own.map(a => this._autoRow(a, adm)).join('')}`;
+    if (oth.length) b += `<div class="cap" style="margin-top:14px">${T.others}</div>${oth.map(a => this._autoRow(a, adm)).join('')}`;
+    if (!all.length) b += `<div class="sub" style="padding:14px 0 4px">${T.none}</div>`;
+    if (d.on !== null && this._s('chrono')?.state === 'on') b += `<div class="sub" style="font-size:12.5px;margin:12px 0 0">⚠️ ${T.chronoOn}</div>`;
+    if (this._note) b += `<div class="toast" style="margin-top:10px">${esc(this._note)}</div>`;
+    return b + (adm ? `<button class="bt" style="width:100%;margin-top:14px" data-a="aedit" data-v=""><ha-icon icon="mdi:plus"></ha-icon>${T.add}</button>` : `<div class="sub" style="margin-top:12px">${T.admin}</div>`) + `<div class="sub" style="margin:12px 0 0;font-size:12px">${T.schedNote}</div>`;
+  }
   _pending(k, actual) { const p = this._pend[k]; if (!p) return actual; if (p.v === actual || Date.now() > p.t) { delete this._pend[k]; return actual; } return p.v; }
   _data() {
     const h = this._hass, c = this._c; if (!this._e) this._e = detect(h, c);
@@ -441,12 +541,22 @@ class StovePlusCard extends HTMLElement {
   _more(id) { if (!id) return; this._closeDlg(); this.dispatchEvent(new CustomEvent('hass-more-info', { bubbles: true, composed: true, detail: { entityId: id } })); }
   _act(x, val) {
     const d = this._data(), base = d.target ?? d.room ?? 20;
-    if (x === 'tab') { this._tab = val; this._ask = null; this._openDlg(); }
+    if (x === 'tab') { this._tab = val; this._ask = null; this._f = null; this._note = ''; if (val === 'sched') { this._relT = 0; this._related(); } this._openDlg(); }
+    else if (x === 'aedit') { this._note = ''; if (!this._tab) { this._tab = 'sched'; this._openDlg(); } this._tab = 'sched'; this._editAuto(val); }
+    else if (x === 'aopen') this._goto(val);
+    else if (x === 'atog') { const e = this._hass.states[val]; if (e) this._call('automation', e.state === 'on' ? 'turn_off' : 'turn_on', { entity_id: val }); }
+    else if (x === 'adel') { this._ask = 'del'; this._sheet(d, true); }
+    else if (x === 'fcancel') { this._f = null; this._sheet(d, true); }
+    else if (x === 'fsave') this._saveAuto();
+    else if (x === 'fday' && this._f) { const y = this._f.days, i = y.indexOf(val); i < 0 ? y.push(val) : y.splice(i, 1); this._f.days = this._shift(y, 0); this._sheet(d, true); }
+    else if (x === 'ftemp' && this._f) { this._f.temp = +clamp(Math.round((+this._f.temp + d.step * +val) / d.step) * d.step, d.min, d.max).toFixed(2); this._sheet(d, true); }
+    else if (x === 'fpow' && this._f) { this._f.power = val; this._sheet(d, true); }
     else if (x === 'close') this._closeDlg();
     else if (x === 'plus') this._setTarget(base + d.step); else if (x === 'minus') this._setTarget(base - d.step);
     else if (x === 'power') { const on = !d.on; if (this._c.confirm !== false) { this._ask = on ? 'on' : 'off'; this._openDlg(); } else this._setPower(on); }
+    else if (x === 'yes' && val === 'del') this._delAuto(this._f && this._f.uid);
     else if (x === 'yes') { this._setPower(val === 'on'); this._ask = null; if (this._tab) this._render(); else this._closeDlg(); }
-    else if (x === 'no') { this._ask = null; if (this._tab) this._render(); else this._closeDlg(); }
+    else if (x === 'no') { this._ask = null; if (this._tab) this._sheet(d, true); else this._closeDlg(); }
     else if (x === 'power_level' || x === 'fan') { const L = x === 'fan' ? d.fan : d.power; if (L && L.set) { this._hold(x, L.opts && L.min === undefined && L.unit !== '%' ? val : +val); L.set(val); this._render(); } }
     else if (x === 'toggle') { const e = this._s(val); if (e) { this._hold(val, e.state !== 'on'); this._call(dom(e.entity_id), e.state === 'on' ? 'turn_off' : 'turn_on', { entity_id: e.entity_id }); this._render(); } }
     else if (x === 'preset') { this._hold('preset', val); this._call('climate', 'set_preset_mode', { entity_id: this._c.entity, preset_mode: val }); this._render(); }
@@ -467,11 +577,13 @@ class StovePlusCard extends HTMLElement {
       <div class="panel"></div></div></ha-card><dialog><div class="sheet"></div></dialog>`;
     const R = this.shadowRoot, card = R.querySelector('ha-card');
     if (c.background === 'custom' && c.custom_background) card.style.background = c.custom_background;
-    if (/^#[0-9a-f]{3,8}$/i.test(c.accent_color || '')) this.style.setProperty('--ac', c.accent_color); else this.style.removeProperty('--ac');
+    card.style.setProperty('--lb', { square: '18%', classic: '22%', slim: '19%' }[c.shape] || '14%');
+    const gl = hex(c.glass_color); if (gl) R.querySelector('.glass').style.background = `repeating-linear-gradient(90deg,${mix(gl, '#000000', .3)} 0 7%,${gl} 7.6% 11%)`;
+    if (hex(c.accent_color)) this.style.setProperty('--ac', hex(c.accent_color)); else this.style.removeProperty('--ac');
     card.style.setProperty('--dc', DISP[c.display_color] || DISP.amber);
     card.classList.toggle('noan', c.animations === false);
     this._fire?.stop(); this._fire = makeFire(R.querySelector('canvas'));
-    R.querySelector('dialog').onclose = () => { this._tab = null; this._ask = null; this._drag = false; };
+    R.querySelector('dialog').onclose = () => { this._tab = null; this._ask = null; this._f = null; this._note = ''; this._drag = false; };
     this._built = true; this._sig = ''; this._hz = null; this._fit();
   }
   _fit() {
@@ -523,28 +635,33 @@ class StovePlusCard extends HTMLElement {
       if (c.controls === 'full') { if (d.power) pn += `<div class="box">${this._seg('power_level', d.power)}</div>`; if (d.fan) pn += `<div class="box">${this._seg('fan', d.fan)}</div>`; }
       pn += `<div class="btns">${pw}${this._toggles()}</div>`;
       if (c.controls === 'full') { const li = this._list(d).filter(x => x[2] !== T.room); if (li.length) pn += `<div class="chips">${li.map(([id, i, n, v]) => `<button class="chip" data-a="more" data-v="${esc(id)}"><ha-icon icon="${esc(i)}"></ha-icon>${esc(n)} <b>${esc(v)}</b></button>`).join('')}</div>`; }
+      if (c.show_schedule !== false) { const au = this._autos(), adm = h.user?.is_admin !== false; pn += c.controls === 'full' ? `<div class="box"><div class="row"><button class="cap" data-a="tab" data-v="sched"><ha-icon icon="mdi:calendar-clock"></ha-icon>${T.schedule}</button><button class="rnd sm" data-a="${adm ? 'aedit' : 'tab'}" data-v="${adm ? '' : 'sched'}" aria-label="${T.add}"><ha-icon icon="mdi:plus"></ha-icon></button></div>${au.slice(0, 3).map(a => this._autoRow(a, adm)).join('')}${au.length > 3 ? `<button class="cap" style="margin-top:8px" data-a="tab" data-v="sched">+${au.length - 3}…</button>` : ''}</div>` : `<button class="bt" data-a="tab" data-v="sched"><ha-icon icon="mdi:calendar-clock"></ha-icon>${T.schedule}${au.length ? ` · ${au.filter(a => a.on).length} ${T.active}` : ''}</button>`; }
       if (this._msg) pn += `<div class="toast">⚠️ ${esc(this._msg)}</div>`;
     }
     if (!this._drag) this._html($('.panel'), pn); $('.panel').style.display = pn ? '' : 'none';
     if ($('dialog').open && !this._drag) this._sheet(d);
+    this._related();
   }
   _html(el, s) { if (el._h !== s) { el._h = s; el.innerHTML = s; } }
 
   /* ── Finestra / Dialog ── */
   _openDlg() { const g = this.shadowRoot.querySelector('dialog'); if (!g) return; this._sheet(this._data()); if (!g.open) g.showModal(); }
   _closeDlg() { const g = this.shadowRoot.querySelector('dialog'); if (g && g.open) g.close(); }
-  _sheet(d) {
+  _sheet(d, force) {
+    if (this._f && !force && !this._ask) return;
     const T = this.T, el = this.shadowRoot.querySelector('.sheet'), c = this._c;
+    if (this._ask === 'del') return this._html(el, `<div class="ask"><ha-icon icon="mdi:delete-outline" style="--mdc-icon-size:46px;color:var(--ac)"></ha-icon><h3>${T.askDel}</h3><p>${T.delNote}</p><div class="btns"><button class="bt" data-a="no">${T.cancel}</button><button class="bt on" data-a="yes" data-v="del">${T.del}</button></div></div>`);
     if (this._ask) return this._html(el, `<div class="ask"><ha-icon icon="mdi:${this._ask === 'on' ? 'fire' : 'power'}" style="--mdc-icon-size:46px;color:var(--ac)"></ha-icon><h3>${this._ask === 'on' ? T.askOn : T.askOff}</h3>${this._ask === 'on' ? `<p>${T.askOnNote}</p>` : ''}<div class="btns"><button class="bt" data-a="no">${T.cancel}</button><button class="bt on" data-a="yes" data-v="${this._ask}">${this._ask === 'on' ? T.turnOn : T.turnOff}</button></div></div>`);
     const t = this._tab || 'temp', none = `<div class="sub" style="padding:22px 0">${T.noCtl}</div>`; let b = '';
     if (t === 'temp') {
       b = d.target === null ? none : `<div class="dial"><button class="rnd" data-a="minus" aria-label="−"><ha-icon icon="mdi:minus"></ha-icon></button><div class="v">${this._n(d.target)}<small>°</small></div><button class="rnd" data-a="plus" aria-label="+"><ha-icon icon="mdi:plus"></ha-icon></button></div><div class="sub">${T.room}: ${this._n(d.room, 1)} ${esc(d.unit)}</div><input type="range" aria-label="${T.temp}" data-r="target" data-u="°" min="${d.min}" max="${d.max}" step="${d.step}" value="${d.target}">`;
       const pm = d.a.preset_modes; if (Array.isArray(pm) && pm.length > 1) { const v = this._pending('preset', d.a.preset_mode); b += `<div class="cap" style="margin-top:10px">${T.preset}</div><div class="seg wrap">${pm.map(p => `<button data-a="preset" data-v="${esc(p)}" class="${p === v ? 'on' : ''}">${esc(this._hass.formatEntityAttributeValue ? this._hass.formatEntityAttributeValue(d.cl, 'preset_mode', p) : p)}</button>`).join('')}</div>`; }
     } else if (t === 'flame') b = (d.power ? this._seg('power_level', d.power) : none) + (this._toggles() ? `<div class="btns" style="margin-top:14px">${this._toggles()}</div>` : '');
+    else if (t === 'sched') b = this._schedTab(d);
     else if (t === 'air') b = d.fan ? this._seg('fan', d.fan) : none;
     else { const st = this._s('status'), li = this._list(d); b = `<button class="li" data-a="more" data-v="${esc(st ? st.entity_id : c.entity || this._e.power)}"><ha-icon icon="mdi:fireplace"></ha-icon><span>${T.status}</span><b>${esc(d.label)}</b></button>` + li.map(([id, i, n, v]) => `<button class="li" data-a="more" data-v="${esc(id)}"><ha-icon icon="${esc(i)}"></ha-icon><span>${esc(n)}</span><b>${esc(v)}</b></button>`).join('') + `<div class="sub" style="margin:12px 0 0;font-size:12px">${T.details}</div>`; }
-    const tabs = [['temp', T.temp], ['flame', T.flame], ['air', T.air], ['info', T.info]];
-    this._html(el, `<div class="row"><div><div class="nm">${esc(c.name ?? d.cl?.attributes.friendly_name ?? '')}</div><div class="cap">${esc(d.label)}</div></div><button class="rnd" data-a="close" aria-label="${T.close}"><ha-icon icon="mdi:close"></ha-icon></button></div><div class="tabs">${tabs.map(([k, n]) => `<button data-a="tab" data-v="${k}" class="${k === t ? 'on' : ''}">${n}</button>`).join('')}</div>${b}${d.on === null ? '' : `<div class="btns" style="margin-top:18px"><button class="bt ${d.on ? 'on' : ''}" data-a="power"><ha-icon icon="mdi:power"></ha-icon>${d.on ? T.turnOff : T.turnOn}</button></div>`}${this._msg ? `<div class="toast" style="margin-top:10px">⚠️ ${esc(this._msg)}</div>` : ''}`);
+    const tabs = [['temp', T.temp], ['flame', T.flame], ['air', T.air], ...(c.show_schedule === false ? [] : [['sched', T.sched]]), ['info', T.info]];
+    this._html(el, `<div class="row"><div><div class="nm">${esc(c.name ?? d.cl?.attributes.friendly_name ?? '')}</div><div class="cap">${esc(d.label)}</div></div><button class="rnd" data-a="close" aria-label="${T.close}"><ha-icon icon="mdi:close"></ha-icon></button></div><div class="tabs">${tabs.map(([k, n]) => `<button data-a="tab" data-v="${k}" class="${k === t ? 'on' : ''}">${n}</button>`).join('')}</div>${b}${d.on === null || t === 'sched' ? '' : `<div class="btns" style="margin-top:18px"><button class="bt ${d.on ? 'on' : ''}" data-a="power"><ha-icon icon="mdi:power"></ha-icon>${d.on ? T.turnOff : T.turnOn}</button></div>`}${this._msg ? `<div class="toast" style="margin-top:10px">⚠️ ${esc(this._msg)}</div>` : ''}`);
   }
 }
 if (!customElements.get('stove-plus-card')) customElements.define('stove-plus-card', StovePlusCard);

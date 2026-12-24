@@ -1,7 +1,7 @@
 # Stove+ card
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
-![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.8%2B-03a9f4)
+![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.10%2B-03a9f4)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 **🇮🇹 [Italiano](#-italiano) · 🇬🇧 [English](#-english)**
@@ -21,11 +21,14 @@ Una card per **Home Assistant** che disegna la tua stufa: fiamma animata dietro 
 - 🌡️ **Sensori al posto giusto**: ambiente sul display, fumi vicino al tubo, ventola accanto alla griglia, potenza sotto il vetro.
 - 🔍 **Riconosce da sola le entità** dello stesso dispositivo. Puoi sempre indicarle a mano.
 - 📱 **Telefono e tablet**: comandi sotto la stufa sugli schermi stretti, di fianco su quelli larghi (da 540 px).
+- 📅 **Programmazione**: scegli orari, giorni, temperatura e potenza; la card crea una vera **automazione** di Home Assistant. Mostra anche le automazioni che usano già la stufa e puoi attivarle o disattivarle.
+- 🏷️ **Marca e modello** scritti sulla stufa, con stile, carattere e colore a scelta.
 - 🔒 **Conferma** prima di accendere o spegnere.
 - 🎨 **Tante personalizzazioni**, tutte dall'editor visuale: forma, colori, vetro, maniglia, combustibile, fiamma, display, sfondo, decorazione natalizia…
 - 🌐 Italiano e inglese.
 
 ![Finestra dei comandi](images/window.png)
+![Programmazione](images/schedule.png)
 ![Stili](images/styles.png)
 
 ### Installazione con HACS
@@ -51,6 +54,8 @@ A **Home Assistant** card that draws your stove: animated flame behind the glass
 - 👆 **Touch the stove**: display → temperature and presets; glass → power, eco, schedule; grille → fan; pipe → status and sensors.
 - 🔍 **Detects sibling entities** of the same device; you can always set them by hand.
 - 📱 **Phone and tablet**: controls below on narrow cards, beside on wide ones (540 px and up).
+- 📅 **Schedules**: pick times, days, temperature and power; the card creates a real Home Assistant **automation**. It also lists the automations that already use the stove, with a switch for each.
+- 🏷️ **Brand and model** written on the stove, with your style, font and colour.
 - 🔒 **Confirmation** before turning on or off.
 - 🎨 **Many options**, all in the visual editor. Italian and English.
 
@@ -63,14 +68,20 @@ A **Home Assistant** card that draws your stove: animated flame behind the glass
 | Opzione / Option | Valori / Values | Predefinito / Default |
 |---|---|---|
 | `entity` | `climate.*`, `water_heater.*` | |
-| `name`, `brand` | testo / text | |
+| `name` | testo / text | |
+| `brand`, `model` | testo / text | |
+| `brand_style`, `brand_font` | `plain` `plate` `engraved`, `sans` `serif` `script` | `plain`, `sans` |
+| `brand_size`, `brand_color` | 7–22, colore / colour | `13` |
 | `language` | `auto` `it` `en` | `auto` |
-| `shape` | `round` `square` `classic` | `round` |
+| `shape` | `round` `slim` `square` `classic` | `round` |
 | `finish` | `slots` `smooth` `tiles` | `slots` |
 | `color` | `black` `anthracite` `grey` `white` `ivory` `red` `brown` `green` `blue` `stone` `custom` (+ `custom_color: '#336699'`) | `black` |
 | `front_color` | `same` o un colore / or a colour (+ `custom_front_color`) | `same` |
+| `front_style` | `auto` `steel` `glass` | `auto` |
+| `top_color` | `same` o un colore / or a colour (+ `custom_top_color`) | `same` |
+| `handle_color` `frame_color` `grille_color` `pipe_color` `glass_color` | colore / colour | |
 | `window_shape` | `tall` `wide` `arch` | `tall` |
-| `handle` | `right` `left` `none` | `right` |
+| `handle` | `right` `left` `knob` `none` | `right` |
 | `show_pipe` | `true` `false` | `true` |
 | `background` | `dark` `transparent` `room` `theme` `custom` (+ `custom_background`: CSS) | `dark` |
 | `decoration` | `none` `auto` (8/12 → 6/1) `christmas` | `none` |
@@ -87,11 +98,13 @@ A **Home Assistant** card that draws your stove: animated flame behind the glass
 | `controls` | `full` `compact` `none` | `full` |
 | `accent_color` | `'#ff8a3d'` | |
 | `step` `min_temp` `max_temp` | numeri / numbers | dalla stufa / from the stove |
-| `confirm`, `show_badges` | `true` `false` | `true` |
+| `confirm`, `show_badges`, `show_schedule` | `true` `false` | `true` |
 | `autodetect` | `true` `false` | `true` |
 | `power` `status` `power_level` `fan` `eco` `chrono` `room_temperature` `target_temperature` `smoke_temperature` `smoke_fan` `water_temperature` `pellet_level` `pump` | entità / entity (`false` = nascondi / hide) | auto |
 | `extra` | elenco di entità / list of entities | |
 | `states` | stati personalizzati / custom status mapping | |
+
+I colori si scrivono come `'#336699'` o `[51, 102, 153]`. Per creare i programmi serve un utente amministratore. / Colours can be `'#336699'` or `[51, 102, 153]`. Creating schedules requires an administrator.
 
 ### Esempio completo / Full example
 
