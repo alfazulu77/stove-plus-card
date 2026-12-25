@@ -2,7 +2,7 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.10%2B-03a9f4)
-![Versione](https://img.shields.io/badge/versione-1.3.0-orange)
+![Versione](https://img.shields.io/badge/versione-1.4.0-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 **🇮🇹 [Italiano](#-italiano) · 🇬🇧 [English](#-english)**
@@ -76,7 +76,7 @@ entity: climate.la_mia_stufa
 | **Colori dei singoli pezzi** | maniglia, cornice, griglia, tubo, interno |
 | **Fiamma e animazioni** | combustibile, colore e altezza della fiamma, animazioni |
 | **Display** | colore, numero principale, decimali |
-| **Comandi e disposizione** | verticale o orizzontale, comandi, conferme, programmazione |
+| **Comandi e disposizione** | verticale o orizzontale, comandi, conferme, mostra il riquadro Potenza, programmazione |
 | **Termometri e altri sensori** | sensori a piacere con nome, icona, umidità e posizione |
 | **Entità** | entità della stufa, se non vengono riconosciute da sole |
 
@@ -118,7 +118,7 @@ HACS → ⋮ → Custom repositories → `https://github.com/alfazulu77/stove-pl
 | **Colours of single parts** | handle, frame, grille, pipe, fire chamber |
 | **Flame and animations** | fuel, flame colour and height, animations |
 | **Display** | colour, main number, decimals |
-| **Controls and layout** | vertical or horizontal, controls, confirmations, schedules |
+| **Controls and layout** | vertical or horizontal, controls, confirmations, show the Power box, schedules |
 | **Thermometers and other sensors** | any sensor with name, icon, humidity and position |
 | **Entities** | stove entities, if not detected automatically |
 
@@ -160,7 +160,7 @@ HACS → ⋮ → Custom repositories → `https://github.com/alfazulu77/stove-pl
 | `controls` | `full` `compact` `none` | `full` |
 | `accent_color` | `'#ff8a3d'` | |
 | `step` `min_temp` `max_temp` | numeri / numbers | dalla stufa / from the stove |
-| `confirm`, `show_badges`, `show_schedule` | `true` `false` | `true` |
+| `confirm`, `show_badges`, `show_power`, `show_schedule` | `true` `false` | `true` |
 | `autodetect` | `true` `false` | `true` |
 | `power` `status` `power_level` `fan` `eco` `chrono` `room_temperature` `target_temperature` `smoke_temperature` `smoke_fan` `water_temperature` `pellet_level` `pump` | entità / entity (`false` = nascondi / hide) | auto |
 | `extra` | elenco / list: `entity`, `name`, `icon`, `humidity`, `place` (`tile` `chip` `stove`) | |
@@ -208,6 +208,7 @@ Progetto indipendente, non collegato ai produttori di stufe. Licenza MIT. / Inde
 
 La versione installata si legge in fondo alla scheda **Info** della card. / The installed version is shown at the bottom of the **Info** tab.
 
+- **1.4.0** – opzione per nascondere il riquadro Potenza / option to hide the Power box
 - **1.3.0** – animazioni complete, ridotte o spente, anche per singolo dispositivo / full, reduced or no animations, also per device
 - **1.2.0** – termometri e sensori a piacere, con umidità / any thermometer or sensor, with humidity
 - **1.1.0** – programmazione, marca e modello, forma slanciata, nuovi colori / schedules, brand and model, slim shape, new colours
