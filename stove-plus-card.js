@@ -1,7 +1,7 @@
 /*! Stove+ card per Home Assistant / for Home Assistant — https://github.com/alfazulu77/stove-plus-card — MIT */
 (() => {
 'use strict';
-const CARD_VERSION = '1.4.0';
+const CARD_VERSION = '1.4.1';
 
 /* ───────────── Testi / Texts ───────────── */
 const TXT = {
@@ -691,7 +691,9 @@ class StovePlusCard extends HTMLElement {
     this._html(el, `<div class="row"><div><div class="nm">${esc(c.name ?? d.cl?.attributes.friendly_name ?? '')}</div><div class="cap">${esc(d.label)}</div></div><button class="rnd" data-a="close" aria-label="${T.close}"><ha-icon icon="mdi:close"></ha-icon></button></div><div class="tabs">${tabs.map(([k, n]) => `<button data-a="tab" data-v="${k}" class="${k === t ? 'on' : ''}">${n}</button>`).join('')}</div>${b}${d.on === null || t === 'sched' ? '' : `<div class="btns" style="margin-top:18px"><button class="bt ${d.on ? 'on' : ''}" data-a="power"><ha-icon icon="mdi:power"></ha-icon>${d.on ? T.turnOff : T.turnOn}</button></div>`}${this._msg ? `<div class="toast" style="margin-top:10px">⚠️ ${esc(this._msg)}</div>` : ''}`);
   }
 }
-if (!customElements.get('stove-plus-card')) customElements.define('stove-plus-card', StovePlusCard);
+/* Su alcune app e browser Home Assistant sostituisce il registro dei componenti dopo che la card si e' gia' registrata: si registra di nuovo / HA may swap the element registry after the card has loaded: register again */
+function registra(tag, K) { const f = () => { if (!customElements.get(tag)) customElements.define(tag, K); }; f(); customElements.whenDefined('home-assistant').then(f); let n = 0; const t = setInterval(() => { f(); if (++n > 150) clearInterval(t); }, 200); }
+registra('stove-plus-card', StovePlusCard);
 window.customCards = window.customCards || [];
 if (!window.customCards.some(c => c.type === 'stove-plus-card')) window.customCards.push({ type: 'stove-plus-card', name: 'Stove+', description: TXT[(navigator.language || 'en').startsWith('it') ? 'it' : 'en'].desc, preview: true, documentationURL: 'https://github.com/alfazulu77/stove-plus-card' });
 console.info(`%c STOVE+ CARD %c ${CARD_VERSION} `, 'background:#ff8a3d;color:#1c0d02;font-weight:700', 'background:#222;color:#ff8a3d');

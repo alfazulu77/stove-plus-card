@@ -4,7 +4,7 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.10%2B-03a9f4)
-![Versione](https://img.shields.io/badge/versione-1.4.0-orange)
+![Versione](https://img.shields.io/badge/versione-1.4.1-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 **🇮🇹 [Italiano](#-italiano) · 🇬🇧 [English](#-english)**
@@ -234,6 +234,7 @@ Nothing to set up: **Home3D Dashboard** and **Home3D** find this card in your da
 
 La versione installata si legge in fondo alla scheda **Info** della card. / The installed version is shown at the bottom of the **Info** tab.
 
+- **1.4.1** – su telefono e tablet la card non sparisce più con «Errore di configurazione» / no more “Configuration error” on phones and tablets
 - **1.4.0** – opzione per nascondere il riquadro Potenza / option to hide the Power box
 - **1.3.0** – animazioni complete, ridotte o spente, anche per singolo dispositivo / full, reduced or no animations, also per device
 - **1.2.0** – termometri e sensori a piacere, con umidità / any thermometer or sensor, with humidity
