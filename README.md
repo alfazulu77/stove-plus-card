@@ -215,6 +215,7 @@ Progetto indipendente, non collegato ai produttori di stufe. Licenza MIT. / Inde
 | [Home3D Dashboard](https://github.com/alfazulu77/Home3D-Dashboard) | la casa in una schermata: apre la stanza in 3D e le card di stufa, tende e stampanti |
 | [Home3D](https://github.com/alfazulu77/Home3D) | la casa in 3D: toccando stufa, tenda o stampante si apre la sua card |
 | [Tenda+ / Awning+](https://github.com/alfazulu77/awning-plus-card) | la tenda da sole, con meteo e automazioni |
+| [Tapparella+ / Shutter+](https://github.com/alfazulu77/shutter-plus-card) | la tapparella elettrica, con automazioni e comandi per tutte |
 | [Stampa3D+ / Printer3D+](https://github.com/alfazulu77/bambulab-printer3d-card) | le stampanti Bambu Lab con AMS e accessori |
 
 Non serve configurare nulla: **Home3D Dashboard** e **Home3D** trovano questa card nelle tue plance e la aprono con le sue impostazioni, comprese quelle fatte dall'editor. Puoi anche metterle tutte nella stessa vista.
@@ -226,6 +227,7 @@ Non serve configurare nulla: **Home3D Dashboard** e **Home3D** trovano questa ca
 | [Home3D Dashboard](https://github.com/alfazulu77/Home3D-Dashboard) | your house on one screen: opens rooms in 3D and the stove, awning and printer cards |
 | [Home3D](https://github.com/alfazulu77/Home3D) | your house in 3D: tap the stove, awning or printer to open its card |
 | [Tenda+ / Awning+](https://github.com/alfazulu77/awning-plus-card) | your awning, with weather and automations |
+| [Tapparella+ / Shutter+](https://github.com/alfazulu77/shutter-plus-card) | your roller shutters, with automations and group controls |
 | [Stampa3D+ / Printer3D+](https://github.com/alfazulu77/bambulab-printer3d-card) | Bambu Lab printers with AMS and accessories |
 
 Nothing to set up: **Home3D Dashboard** and **Home3D** find this card in your dashboards and open it with its own settings, including those made in the visual editor. You can also place them all in the same view.
