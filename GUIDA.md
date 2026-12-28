@@ -8,12 +8,13 @@
 4. [Temperatura, potenza e ventola](#4-temperatura-potenza-e-ventola)
 5. [Programmare gli orari](#5-programmare-gli-orari)
 6. [Pulizia e cenere](#6-pulizia-e-cenere)
-7. [Termometri e altri sensori](#7-termometri-e-altri-sensori)
-8. [Personalizzare l'aspetto](#8-personalizzare-laspetto)
-9. [Animazioni e tablet lenti](#9-animazioni-e-tablet-lenti)
-10. [Entità e stati particolari](#10-entità-e-stati-particolari)
-11. [Aggiornare la card](#11-aggiornare-la-card)
-12. [Problemi comuni](#12-problemi-comuni)
+7. [Livello del pellet](#7-livello-del-pellet)
+8. [Termometri e altri sensori](#8-termometri-e-altri-sensori)
+9. [Personalizzare l'aspetto](#9-personalizzare-laspetto)
+10. [Animazioni e tablet lenti](#10-animazioni-e-tablet-lenti)
+11. [Entità e stati particolari](#11-entità-e-stati-particolari)
+12. [Aggiornare la card](#12-aggiornare-la-card)
+13. [Problemi comuni](#13-problemi-comuni)
 
 ## 1. Primo avvio
 
@@ -33,6 +34,7 @@ La card cerca da sola potenza, ventola, stato, fumi e gli altri dati dello stess
 | Display | **Temperatura** |
 | Griglia | **Aria**: ventola |
 | Vetro, parte bassa della stufa, pallini | **Fiamma**: potenza, eco e crono |
+| Etichetta con il sacco, botola | **Pellet** |
 | Etichetta con la scopa | **Pulizia** |
 | Etichetta di un sensore | Dettagli e storico in Home Assistant |
 
@@ -149,7 +151,56 @@ La domanda compare quando la stima è almeno al 20 %. Puoi toccare **Ho pulito**
 
 Con il combustibile **Gas** la pulizia non compare. Con la **legna** inserisci i consumi e la cenere della tua stufa.
 
-## 7. Termometri e altri sensori
+## 7. Livello del pellet
+
+![Livello del pellet](images/pellet.png)
+
+La card stima quanto pellet resta nel serbatoio e per quante ore basta. Quando sta per finire ti avvisa, e nel disegno la botola si apre e un sacco versa il pellet.
+
+### Attivare il livello
+
+1. Riempi il serbatoio.
+2. Con un utente **amministratore** tocca **Attiva il livello del pellet**, poi di nuovo il pulsante nella scheda **Pellet**.
+3. Controlla i dati e scegli i telefoni da avvisare.
+4. Tocca **Salva**.
+
+La card crea due aiutanti e un'automazione. Il livello scende **ogni 10 minuti** mentre la stufa lavora, anche a plancia chiusa.
+
+| Dato | Iniziale | Dove trovarlo |
+|---|---|---|
+| Consumo a potenza minima e massima | 0,83 e 1,94 kg/h | scheda tecnica; vale anche per la cenere |
+| Correzione dai caricamenti | × 1 | si aggiorna da sola |
+| Capienza del serbatoio | 18 kg | scheda tecnica |
+| Peso di un sacco | 15 kg | scritto sul sacco |
+| Quanto è pieno adesso | 100 % | per correggere il livello a mano |
+| Avvisa quando resta il | 20 % | a scelta |
+
+### Quando arriva l'avviso
+
+- Alla soglia scelta e di nuovo al 5 %, in Home Assistant e sui telefoni.
+- Anche quando la stufa stessa segnala il pellet in esaurimento, se la tua integrazione lo comunica con gli stati `low_pellet`, `end_pellet` o `error_no_pellet`.
+- L'animazione del sacco si ripete finché non registri il caricamento.
+
+### Registrare un caricamento
+
+1. Carica il pellet seguendo il manuale della stufa e richiudi bene la botola.
+2. Tocca **Ho caricato**.
+3. Se lo sai, indica quanto ne restava davvero: le stime successive si correggono. La domanda compare dopo aver consumato almeno un quarto di serbatoio.
+4. Scegli **½ sacco**, **1 sacco** o **Pieno**.
+
+Il pulsante **Ho riempito il serbatoio** nella notifica del telefono riporta il livello al 100 %.
+
+> ⚠️ Se la stufa è accesa non appoggiare il sacco sulle parti calde.
+
+### Regolare o togliere
+
+- **Solo l'animazione**: editor → **Livello del pellet**, togli **Animazione del sacco quando sta per finire**. Con le animazioni ridotte o spente resta solo la botola aperta.
+- **Nascondere tutto**: togli **Mostra il livello del pellet**. Conteggio e avvisi continuano.
+- **Mettere in pausa**: disattiva l'automazione *… · livello del pellet*.
+
+Il livello compare solo con il combustibile **Pellet**.
+
+## 8. Termometri e altri sensori
 
 1. Editor → **Termometri e altri sensori**.
 2. Aggiungi una voce e scegli l'**entità**.
@@ -162,7 +213,7 @@ Con il combustibile **Gas** la pulizia non compare. Con la **legna** inserisci i
 
 Funziona con qualsiasi entità, non solo con i termometri.
 
-## 8. Personalizzare l'aspetto
+## 9. Personalizzare l'aspetto
 
 Apri la plancia, tocca la **matita**, poi **Modifica** sulla card. L'anteprima cambia subito.
 
@@ -179,13 +230,13 @@ Apri la plancia, tocca la **matita**, poi **Modifica** sulla card. L'anteprima c
 - La decorazione **Automatico** mostra il Natale dall'8 dicembre al 6 gennaio.
 - **Comandi → Compatti** mostra solo i comandi principali; **Nessuno** lascia solo la stufa, che resta toccabile.
 
-## 9. Animazioni e tablet lenti
+## 10. Animazioni e tablet lenti
 
 Tocca lo stato in alto a destra. In **Animazioni su questo dispositivo** scegli **Complete**, **Ridotte** o **Spente**. Vale solo per il dispositivo che stai usando; **Predefinite** torna alla scelta della card.
 
 Se nel dispositivo è attiva la riduzione dei movimenti, le animazioni restano spente.
 
-## 10. Entità e stati particolari
+## 11. Entità e stati particolari
 
 - **Dato mancante o sbagliato**: editor → **Entità**, scegli quella giusta.
 - **Nascondere un dato riconosciuto da sola**: nel codice YAML scrivi per esempio `pump: false`.
@@ -200,7 +251,7 @@ states:
 
 Stati possibili: `off`, `ignition`, `heating`, `idle`, `cooling`, `cleaning`, `error`, `offline`. L'elenco completo delle opzioni è nel [README](README.md#opzioni--options).
 
-## 11. Aggiornare la card
+## 12. Aggiornare la card
 
 1. In **HACS** apri **Stove+ card** e scarica l'aggiornamento.
 2. Chiudi e riapri l'app, o ricarica la pagina.
@@ -208,7 +259,7 @@ Stati possibili: `off`, `ignition`, `heating`, `idle`, `cooling`, `cleaning`, `e
 
 Le impostazioni e il conteggio della cenere restano.
 
-## 12. Problemi comuni
+## 13. Problemi comuni
 
 | Problema | Cosa fare |
 |---|---|
@@ -218,7 +269,7 @@ Le impostazioni e il conteggio della cenere restano.
 | «Comando non riuscito» | Prova lo stesso comando dalla pagina dell'entità: se non va, il problema è nell'integrazione |
 | Non posso creare programmi | Entra con un utente amministratore |
 | La cenere resta a 0 | La card deve mostrare **In funzione** o **Accensione**; aspetta 10–20 minuti e controlla che l'automazione sia attiva |
-| «Conteggio in pausa» | Riattiva l'automazione *… · cenere e pulizia* |
+| «Conteggio in pausa» | Riattiva l'automazione *… · cenere e pulizia* o *… · livello del pellet* |
 | «Manca l'automazione del conteggio» | Apri **Dati per il calcolo** e tocca **Salva** |
 | Nessun avviso sul telefono | In **Dati per il calcolo** controlla che il telefono sia selezionato e che l'app possa inviare notifiche |
 | Telefono assente dall'elenco | Apri l'app di Home Assistant su quel telefono, consenti le notifiche e riavvia Home Assistant |

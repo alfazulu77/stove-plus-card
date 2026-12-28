@@ -4,7 +4,7 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.10%2B-03a9f4)
-![Versione](https://img.shields.io/badge/versione-1.5.0-orange)
+![Versione](https://img.shields.io/badge/versione-1.6.0-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 **🇮🇹 [Italiano](#-italiano) · 🇬🇧 [English](#-english)**
@@ -27,6 +27,7 @@ Una card per **Home Assistant** che disegna la tua stufa: fiamma animata dietro 
 - 🔍 **Riconosce da sola le entità** dello stesso dispositivo. Puoi sempre indicarle a mano.
 - 📱 **Telefono e tablet**: comandi sotto la stufa sugli schermi stretti, di fianco su quelli larghi (da 540 px).
 - 📅 **Programmazione**: scegli orari, giorni, temperatura e potenza; la card crea una vera **automazione** di Home Assistant. Mostra anche le automazioni che usano già la stufa e puoi attivarle o disattivarle.
+- 🪵 **Livello del pellet**: stima quanto ne resta e quante ore dura. Quando sta per finire ti avvisa, e nel disegno si apre la botola e un sacco versa il pellet.
 - 🧹 **Pulizia e cenere**: dalle ore di accensione e dalla potenza stima la cenere nel cassetto, avvisa quando è ora di pulire e intanto sporca vetro e braciere nel disegno.
 - 🌡️ **Termometri a piacere**: aggiungi quanti sensori vuoi (esterno, camere…) con nome, icona, umidità e posizione: in un riquadro, come etichetta o sulla stufa.
 - 🏷️ **Marca e modello** scritti sulla stufa, con stile, carattere e colore a scelta.
@@ -84,6 +85,7 @@ Come si usa ogni funzione: **[guida completa](https://github.com/alfazulu77/stov
 | **Fiamma e animazioni** | combustibile, colore e altezza della fiamma, animazioni |
 | **Display** | colore, numero principale, decimali |
 | **Comandi e disposizione** | verticale o orizzontale, comandi, conferme, mostra il riquadro Potenza, programmazione |
+| **Livello del pellet** | mostra il livello, animazione del sacco |
 | **Pulizia e cenere** | mostra la pulizia, quanto si sporcano vetro e braciere |
 | **Termometri e altri sensori** | sensori a piacere con nome, icona, umidità e posizione |
 | **Entità** | entità della stufa, se non vengono riconosciute da sole |
@@ -107,6 +109,7 @@ A **Home Assistant** card that draws your stove: animated flame behind the glass
 - 🔍 **Detects sibling entities** of the same device; you can always set them by hand.
 - 📱 **Phone and tablet**: controls below on narrow cards, beside on wide ones (540 px and up).
 - 📅 **Schedules**: pick times, days, temperature and power; the card creates a real Home Assistant **automation**. It also lists the automations that already use the stove, with a switch for each.
+- 🪵 **Pellet level**: estimates how much is left and for how many hours. When it runs low you get an alert and the drawing opens its lid while a bag pours pellets in.
 - 🧹 **Cleaning and ash**: estimates the ash in the drawer from running hours and power, alerts you when it is time to clean and dirties the drawn glass and fire chamber meanwhile.
 - 🌡️ **Add any thermometer**: as many sensors as you like (outdoor, bedrooms…) with name, icon, humidity and position: tile, small label or on the stove.
 - 🏷️ **Brand and model** written on the stove, with your style, font and colour.
@@ -140,6 +143,7 @@ How to use every feature: **[full guide](https://github.com/alfazulu77/stove-plu
 | **Flame and animations** | fuel, flame colour and height, animations |
 | **Display** | colour, main number, decimals |
 | **Controls and layout** | vertical or horizontal, controls, confirmations, show the Power box, schedules |
+| **Pellet level** | show the level, bag animation |
 | **Cleaning and ash** | show cleaning, how dirty glass and fire chamber get |
 | **Thermometers and other sensors** | any sensor with name, icon, humidity and position |
 | **Entities** | stove entities, if not detected automatically |
@@ -188,7 +192,7 @@ An administrator opens the **Cleaning** tab and taps **Turn on the ash estimate*
 | `controls` | `full` `compact` `none` | `full` |
 | `accent_color` | `'#ff8a3d'` | |
 | `step` `min_temp` `max_temp` | numeri / numbers | dalla stufa / from the stove |
-| `confirm`, `show_badges`, `show_power`, `show_schedule`, `show_cleaning` | `true` `false` | `true` |
+| `confirm`, `show_badges`, `show_power`, `show_schedule`, `show_cleaning`, `show_pellet`, `pour_animation` | `true` `false` | `true` |
 | `dirt_level` | 0–150 (0 = sempre pulita / always clean) | `100` |
 | `autodetect` | `true` `false` | `true` |
 | `power` `status` `power_level` `fan` `eco` `chrono` `room_temperature` `target_temperature` `smoke_temperature` `smoke_fan` `water_temperature` `pellet_level` `pump` | entità / entity (`false` = nascondi / hide) | auto |
@@ -263,6 +267,7 @@ Nothing to set up: **Home3D Dashboard** and **Home3D** find this card in your da
 
 La versione installata si legge in fondo alla scheda **Info** della card. / The installed version is shown at the bottom of the **Info** tab.
 
+- **1.6.0** – livello del pellet: stima, avviso e sacco che riempie il serbatoio / pellet level: estimate, alert and a bag that fills the hopper
 - **1.5.0** – pulizia programmata: stima della cenere, avviso, vetro e braciere che si sporcano / scheduled cleaning: ash estimate, alert, glass and fire chamber that get dirty
 - **1.4.1** – su telefono e tablet la card non sparisce più con «Errore di configurazione» / no more “Configuration error” on phones and tablets
 - **1.4.0** – opzione per nascondere il riquadro Potenza / option to hide the Power box

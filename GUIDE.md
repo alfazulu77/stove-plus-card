@@ -18,6 +18,7 @@ The card finds power, fan, status and flue gas entities of the same device. If y
 | Display | **Temperature** |
 | Grille | **Air**: fan |
 | Glass, lower part, dots | **Flame**: power, eco, schedule mode |
+| Bag label, lid | **Pellets** |
 | Broom label | **Cleaning** |
 | Sensor label | Details and history in Home Assistant |
 
@@ -96,19 +97,35 @@ The button in the phone notification resets the count without the correction.
 
 Cleaning is not shown for **gas**. For **wood**, enter your own consumption and ash values.
 
-## 7. Extra sensors
+## 7. Pellet level
+
+![Pellet level](images/pellet.png)
+
+1. Fill the hopper.
+2. As an **administrator** tap **Turn on the pellet level**, then the button in the **Pellets** tab.
+3. Check consumption, hopper capacity (18 kg), bag weight (15 kg) and alert level (20 %), choose the phones and tap **Save**.
+
+The card creates two helpers and one automation, which counts **every 10 minutes** while the stove runs. You are alerted at the chosen level, again at 5 %, and when the stove itself reports `low_pellet`, `end_pellet` or `error_no_pellet`. In the drawing the lid opens and a bag pours pellets in until you record the refill.
+
+After loading tap **I refilled it**, say how much was really left if you know, and choose **½ bag**, **1 bag** or **Full**. The button in the phone notification sets the level to 100 %.
+
+> ⚠️ Follow your stove manual. If the stove is running, keep the bag off hot parts and close the lid properly.
+
+You can turn off the bag animation or hide the level in the editor under **Pellet level**.
+
+## 8. Extra sensors
 
 In the editor open **Thermometers and other sensors**, add an entity and, if you like, name, icon and humidity. Show it as a **tile**, a **small label** or **on the stove** (up to three).
 
-## 8. Appearance
+## 9. Appearance
 
 Pencil → **Edit** on the card. Shape, colours and background are in **Appearance**; the text on the stove in **Brand and model**; fuel and flame in **Flame and animations**; visible boxes in **Controls and layout**. Choose **Custom** to pick any colour. The **Automatic** decoration shows Christmas from 8 December to 6 January.
 
-## 9. Animations
+## 10. Animations
 
 Tap the status label. Under **Animations on this device** choose **Full**, **Reduced** or **Off**. This applies only to the device you are using.
 
-## 10. Entities and unusual states
+## 11. Entities and unusual states
 
 Set wrong or missing entities in **Entities**. To hide one, write for example `pump: false` in YAML. Map unusual status values with `states`:
 
@@ -120,7 +137,7 @@ states:
 
 Available states: `off`, `ignition`, `heating`, `idle`, `cooling`, `cleaning`, `error`, `offline`. See all [options](README.md#opzioni--options).
 
-## 11. Troubleshooting
+## 12. Troubleshooting
 
 | Problem | What to do |
 |---|---|
