@@ -1,7 +1,7 @@
 /*! Stove+ card per Home Assistant / for Home Assistant — https://github.com/alfazulu77/stove-plus-card — MIT */
 (() => {
 'use strict';
-const CARD_VERSION = '1.4.1';
+const CARD_VERSION = '1.5.0';
 
 /* ───────────── Testi / Texts ───────────── */
 const TXT = {
@@ -12,6 +12,9 @@ const TXT = {
     power: 'Potenza', fan: 'Ventola', eco: 'Eco', chrono: 'Crono', auto: 'Auto', smoke: 'Fumi', smokeFan: 'Aspiratore', water: 'Acqua', pellet: 'Pellet', status: 'Stato', pump: 'Pompa',
     turnOn: 'Accendi', turnOff: 'Spegni', askOn: 'Vuoi accendere la stufa?', askOff: 'Vuoi spegnere la stufa?', askOnNote: 'Controlla che il braciere sia pulito, lo sportello chiuso e che nessuno stia lavorando sulla stufa.', cancel: 'Annulla', close: 'Chiudi', preset: 'Programma', noCtl: 'La tua integrazione non mette a disposizione questo comando.', noEntity: 'Scegli l’entità della stufa nelle impostazioni della card.', notFound: 'Entità non trovata', failed: 'Comando non riuscito', details: 'Tocca una voce per i dettagli e lo storico.',
     aFull: 'Complete', aLight: 'Ridotte', aOff: 'Spente', aAuto: 'Predefinite', aTitle: 'Animazioni su questo dispositivo', aNote: 'Vale solo per il dispositivo che stai usando. Se il tablet rallenta, scegli Ridotte o Spente.', sensors: 'Termometri e sensori', sched: 'Orari', schedule: 'Programmazione', add: 'Aggiungi programma', edit: 'Modifica programma', newS: 'Nuovo programma', onAt: 'Accendi alle', offAt: 'Spegni alle', days: 'Giorni', every: 'tutti i giorni', setT: 'Imposta la temperatura', setP: 'Potenza', keep: 'Non cambiare', cold: 'Accendi solo se in casa è più freddo della temperatura scelta', save: 'Salva', del: 'Elimina', askDel: 'Vuoi eliminare questo programma?', delNote: 'Verrà cancellata anche l’automazione in Home Assistant.', none: 'Nessun programma o automazione per la stufa.', admin: 'Solo un utente amministratore può creare o modificare i programmi.', own: 'Programmi della stufa', others: 'Altre automazioni che usano la stufa', schedNote: 'Ogni programma è un’automazione vera: la trovi anche in Impostazioni → Automazioni.', safe: 'La stufa si accenderà da sola all’ora scelta: braciere pulito, sportello chiuso e pellet nel serbatoio.', chronoOn: 'Il crono interno della stufa è attivo: potrebbe accenderla o spegnerla in altri orari.', needOne: 'Scegli almeno un orario e un giorno.', sameT: 'Accensione e spegnimento non possono avere la stessa ora.', custom: 'Questa automazione è stata modificata a mano: aprila in Home Assistant.', open: 'Apri', desc2: 'Creata da Stove+ card', active: 'attivi',
+    clean: 'Pulizia', cAct: 'Attiva il calcolo della cenere', cIntro: 'La card conta le ore di accensione e la potenza, stima la cenere nel cassetto e ti avvisa quando è ora di pulire. Il conteggio continua anche con la plancia chiusa.', cNow: 'È ora di pulire la stufa', cFull: 'Cassetto della cenere', cAsh: 'Cenere stimata', cPel: 'Pellet bruciato', cHrs: 'Ore di accensione', cLast: 'Ultima pulizia', cToday: 'oggi', cAgo: n => n === 1 ? 'ieri' : n + ' giorni fa', cIn: (d, h) => (d === null ? '' : d < 1 ? 'Da pulire entro un giorno' : `Da pulire tra circa ${d} ${d === 1 ? 'giorno' : 'giorni'}`) + (d === null ? `Da pulire dopo circa ${h} ore accesa` : ` · ${h} ore accesa`), cDone: 'Ho pulito', cSet: 'Dati per il calcolo', cAsk: 'Hai pulito la stufa?', cAskN: 'Quanto era pieno davvero il cassetto? La risposta corregge le prossime stime.', cAsk0: 'Il conteggio riparte da zero.', cOver: 'Oltre', cDunno: 'Non lo so', cHot: 'La stufa non risulta spenta. Pulisci solo a stufa spenta e fredda.', cSafe: 'Pulisci solo a stufa spenta e fredda. Metti la cenere in un contenitore di metallo chiuso: può nascondere braci.', cPause: 'Conteggio in pausa: l’automazione è disattivata.', cGone: 'Manca l’automazione del conteggio: apri i dati per il calcolo e salva.', cAdm: 'Solo un amministratore può cambiare questi dati.', cEst: (k, h1, h2) => `Con questi dati il cassetto si riempie con circa ${k} kg di pellet: da ${h2} ore a potenza massima a ${h1} ore a potenza minima.`, cBad: 'Controlla questo valore', cPhones: 'Telefoni da avvisare', cNoPh: 'Nessun telefono con l’app di Home Assistant. L’avviso comparirà nelle notifiche di Home Assistant.', cSec: ['Consumo della stufa', 'Cenere e cassetto', 'Avviso'],
+    cf: { a: ['Consumo a potenza minima', 'kg/h'], b: ['Consumo a potenza massima', 'kg/h'], p: ['Cenere del pellet (sul sacco)', '%'], l: ['Capienza del cassetto', 'litri'], d: ['Peso di un litro di cenere', 'g'], k: ['Correzione dalle pulizie', '×'], now: ['Quanto è pieno adesso', '%'], w: ['Avvisa quando è pieno al', '%'], g: ['Avvisa comunque dopo (0 = mai)', 'giorni'], at: ['Ora del promemoria', ''] }, cTip: 'Capienza: lunghezza × larghezza × altezza in cm, diviso 1000.',
+    nT: 'è ora di pulire la stufa', nM: ['Cassetto della cenere pieno al', 'di cenere', 'ore di accensione', 'kg di pellet', 'Ultima pulizia', 'giorni fa'], nD: 'Conta il pellet bruciato e avvisa quando il cassetto della cenere è pieno. Creata da Stove+ card: si modifica dalla scheda Pulizia.', nA: 'cenere e pulizia', hN: ['pellet dalla pulizia', 'ore dalla pulizia', 'dati per la cenere', 'ultima pulizia'],
     st: { off: 'Spenta', check: 'Controllo iniziale', clean_all: 'Pulizia braciere', loading: 'Carico pellet', waiting: 'Attesa fiamma', ignition: 'Accensione', stabilization: 'Stabilizzazione', heating: 'In funzione', stopping: 'Spegnimento', idle: 'In attesa', low_pellet: 'Pellet in esaurimento', end_pellet: 'Pellet finito', anti_freeze: 'Antigelo', error_ignition_failed: 'Mancata accensione', error_cover_open: 'Coperchio aperto', error_no_pellet: 'Pellet finito', error_flame_stop: 'Fiamma spenta', not_connected: 'Non collegata' }
   },
   en: {
@@ -21,6 +24,9 @@ const TXT = {
     power: 'Power', fan: 'Fan', eco: 'Eco', chrono: 'Schedule', auto: 'Auto', smoke: 'Flue gas', smokeFan: 'Exhaust fan', water: 'Water', pellet: 'Pellets', status: 'Status', pump: 'Pump',
     turnOn: 'Turn on', turnOff: 'Turn off', askOn: 'Turn the stove on?', askOff: 'Turn the stove off?', askOnNote: 'Check that the burn pot is clean, the door is closed and nobody is working on the stove.', cancel: 'Cancel', close: 'Close', preset: 'Preset', noCtl: 'Your integration does not provide this control.', noEntity: 'Choose the stove entity in the card settings.', notFound: 'Entity not found', failed: 'Command failed', details: 'Tap an item for details and history.',
     aFull: 'Full', aLight: 'Reduced', aOff: 'Off', aAuto: 'Default', aTitle: 'Animations on this device', aNote: 'Only applies to the device you are using. If the tablet slows down, choose Reduced or Off.', sensors: 'Thermometers and sensors', sched: 'Times', schedule: 'Schedule', add: 'Add schedule', edit: 'Edit schedule', newS: 'New schedule', onAt: 'Turn on at', offAt: 'Turn off at', days: 'Days', every: 'every day', setT: 'Set the temperature', setP: 'Power', keep: 'Leave as is', cold: 'Turn on only if the room is colder than the chosen temperature', save: 'Save', del: 'Delete', askDel: 'Delete this schedule?', delNote: 'The Home Assistant automation will be deleted too.', none: 'No schedules or automations for the stove.', admin: 'Only an administrator can create or change schedules.', own: 'Stove schedules', others: 'Other automations using the stove', schedNote: 'Every schedule is a real automation: you also find it in Settings → Automations.', safe: 'The stove will start by itself at the chosen time: clean burn pot, door closed and pellets in the hopper.', chronoOn: 'The stove’s own schedule mode is on: it may start or stop the stove at other times.', needOne: 'Choose at least one time and one day.', sameT: 'On and off times cannot be the same.', custom: 'This automation was edited by hand: open it in Home Assistant.', open: 'Open', desc2: 'Created by Stove+ card', active: 'active',
+    clean: 'Cleaning', cAct: 'Turn on the ash estimate', cIntro: 'The card counts running hours and power, estimates the ash in the drawer and tells you when to clean. Counting goes on with the dashboard closed.', cNow: 'Time to clean the stove', cFull: 'Ash drawer', cAsh: 'Estimated ash', cPel: 'Pellets burned', cHrs: 'Running hours', cLast: 'Last cleaning', cToday: 'today', cAgo: n => n === 1 ? 'yesterday' : n + ' days ago', cIn: (d, h) => (d === null ? '' : d < 1 ? 'Clean within a day' : `Clean in about ${d} ${d === 1 ? 'day' : 'days'}`) + (d === null ? `Clean after about ${h} running hours` : ` · ${h} running hours`), cDone: 'I cleaned it', cSet: 'Estimate settings', cAsk: 'Did you clean the stove?', cAskN: 'How full was the drawer really? Your answer corrects the next estimates.', cAsk0: 'Counting starts again from zero.', cOver: 'Over', cDunno: 'Not sure', cHot: 'The stove does not appear to be off. Clean it only when off and cold.', cSafe: 'Clean only when the stove is off and cold. Put the ash in a closed metal container: it can hide embers.', cPause: 'Counting is paused: the automation is off.', cGone: 'The counting automation is missing: open the estimate settings and save.', cAdm: 'Only an administrator can change these values.', cEst: (k, h1, h2) => `With these values the drawer fills after about ${k} kg of pellets: from ${h2} hours at full power to ${h1} hours at minimum power.`, cBad: 'Check this value', cPhones: 'Phones to notify', cNoPh: 'No phone with the Home Assistant app. The alert will appear in Home Assistant notifications.', cSec: ['Stove consumption', 'Ash and drawer', 'Alert'],
+    cf: { a: ['Use at minimum power', 'kg/h'], b: ['Use at full power', 'kg/h'], p: ['Pellet ash (on the bag)', '%'], l: ['Drawer capacity', 'litres'], d: ['Weight of one litre of ash', 'g'], k: ['Correction from cleanings', '×'], now: ['How full it is now', '%'], w: ['Alert when full at', '%'], g: ['Alert anyway after (0 = never)', 'days'], at: ['Reminder time', ''] }, cTip: 'Capacity: length × width × height in cm, divided by 1000.',
+    nT: 'time to clean the stove', nM: ['Ash drawer full at', 'of ash', 'running hours', 'kg of pellets', 'Last cleaning', 'days ago'], nD: 'Counts the pellets burned and alerts when the ash drawer is full. Created by Stove+ card: edit it from the Cleaning tab.', nA: 'ash and cleaning', hN: ['pellets since cleaning', 'hours since cleaning', 'ash settings', 'last cleaning'],
     st: { off: 'Off', check: 'Self check', clean_all: 'Cleaning burn pot', loading: 'Loading pellets', waiting: 'Waiting for flame', ignition: 'Ignition', stabilization: 'Stabilising', heating: 'Heating', stopping: 'Shutting down', idle: 'Standby', low_pellet: 'Low pellets', end_pellet: 'Out of pellets', anti_freeze: 'Anti-freeze', error_ignition_failed: 'Ignition failed', error_cover_open: 'Lid open', error_no_pellet: 'Out of pellets', error_flame_stop: 'Flame lost', not_connected: 'Not connected' }
   }
 };
@@ -30,20 +36,20 @@ const LBL = {
     fuel: 'Combustibile', flame_color: 'Colore fiamma', flame_size: 'Altezza fiamma', flame_speed: 'Velocità fiamma', flame_mode: 'Fiamma visibile', sparks: 'Scintille', show_heat: 'Aria calda animata', show_smoke: 'Fumo dal tubo', glow: 'Bagliore sulla stanza', animations: 'Animazioni',
     display_color: 'Colore del display', display_main: 'Numero principale', show_status: 'Mostra lo stato', decimals: 'Decimali', scale: 'Dimensione stufa',
     layout: 'Disposizione', controls: 'Comandi', step: 'Passo temperatura', min_temp: 'Temperatura minima', max_temp: 'Temperatura massima', confirm: 'Chiedi conferma', show_badges: 'Etichette sulla stufa', accent_color: 'Colore dei comandi',
-    power: 'Accensione', status: 'Stato', power_level: 'Potenza', fan: 'Ventola', eco: 'Modalità eco', chrono: 'Modalità crono', room_temperature: 'Temperatura ambiente', target_temperature: 'Temperatura impostata', smoke_temperature: 'Temperatura fumi', smoke_fan: 'Giri aspiratore', water_temperature: 'Temperatura acqua', pellet_level: 'Livello pellet', pump: 'Pompa', _extra: 'Termometri e altri sensori', extra: 'Aggiungi termometri, sensori o altre entità', extra_title: 'Titolo del riquadro', x_entity: 'Entità', x_name: 'Nome', x_icon: 'Icona', x_humidity: 'Umidità dello stesso termometro (facoltativa)', x_place: 'Dove mostrarla', autodetect: 'Riconosci le entità da sola' },
+    power: 'Accensione', status: 'Stato', power_level: 'Potenza', fan: 'Ventola', eco: 'Modalità eco', chrono: 'Modalità crono', room_temperature: 'Temperatura ambiente', target_temperature: 'Temperatura impostata', smoke_temperature: 'Temperatura fumi', smoke_fan: 'Giri aspiratore', water_temperature: 'Temperatura acqua', pellet_level: 'Livello pellet', pump: 'Pompa', _extra: 'Termometri e altri sensori', extra: 'Aggiungi termometri, sensori o altre entità', extra_title: 'Titolo del riquadro', x_entity: 'Entità', x_name: 'Nome', x_icon: 'Icona', x_humidity: 'Umidità dello stesso termometro (facoltativa)', x_place: 'Dove mostrarla', autodetect: 'Riconosci le entità da sola', _clean: 'Pulizia e cenere', show_cleaning: 'Mostra la pulizia', dirt_level: 'Quanto si sporcano vetro e braciere' },
   en: { entity: 'Stove (climate)', name: 'Name', language: 'Language', _look: 'Appearance', _fire: 'Flame and animations', _disp: 'Display', _ctl: 'Controls and layout', _ent: 'Entities (empty = detected automatically)',
     shape: 'Shape', front_style: 'Front type', color: 'Cladding colour', custom_color: 'Custom colour', front_color: 'Front colour', custom_front_color: 'Custom front', finish: 'Finish', window_shape: 'Window shape', handle: 'Handle', show_pipe: 'Show flue pipe', top_color: 'Top colour', custom_top_color: 'Custom top', handle_color: 'Handle colour', frame_color: 'Window frame colour', grille_color: 'Grille colour', pipe_color: 'Pipe colour', glass_color: 'Fire chamber colour', brand: 'Brand', model: 'Model', brand_style: 'Text style', brand_font: 'Font', brand_size: 'Text size', brand_color: 'Text colour', _brand: 'Brand and model', _parts: 'Colours of single parts', show_schedule: 'Show schedules', show_power: 'Show the Power box', background: 'Background', custom_background: 'Custom background (CSS)', decoration: 'Decoration',
     fuel: 'Fuel', flame_color: 'Flame colour', flame_size: 'Flame height', flame_speed: 'Flame speed', flame_mode: 'Show flame', sparks: 'Sparks', show_heat: 'Animated warm air', show_smoke: 'Smoke from the pipe', glow: 'Glow on the room', animations: 'Animations',
     display_color: 'Display colour', display_main: 'Main number', show_status: 'Show status', decimals: 'Decimals', scale: 'Stove size',
     layout: 'Layout', controls: 'Controls', step: 'Temperature step', min_temp: 'Minimum temperature', max_temp: 'Maximum temperature', confirm: 'Ask for confirmation', show_badges: 'Labels on the stove', accent_color: 'Controls colour',
-    power: 'On/off', status: 'Status', power_level: 'Power level', fan: 'Fan', eco: 'Eco mode', chrono: 'Schedule mode', room_temperature: 'Room temperature', target_temperature: 'Target temperature', smoke_temperature: 'Flue gas temperature', smoke_fan: 'Exhaust fan speed', water_temperature: 'Water temperature', pellet_level: 'Pellet level', pump: 'Pump', _extra: 'Thermometers and other sensors', extra: 'Add thermometers, sensors or other entities', extra_title: 'Box title', x_entity: 'Entity', x_name: 'Name', x_icon: 'Icon', x_humidity: 'Humidity of the same thermometer (optional)', x_place: 'Where to show it', autodetect: 'Detect entities automatically' }
+    power: 'On/off', status: 'Status', power_level: 'Power level', fan: 'Fan', eco: 'Eco mode', chrono: 'Schedule mode', room_temperature: 'Room temperature', target_temperature: 'Target temperature', smoke_temperature: 'Flue gas temperature', smoke_fan: 'Exhaust fan speed', water_temperature: 'Water temperature', pellet_level: 'Pellet level', pump: 'Pump', _extra: 'Thermometers and other sensors', extra: 'Add thermometers, sensors or other entities', extra_title: 'Box title', x_entity: 'Entity', x_name: 'Name', x_icon: 'Icon', x_humidity: 'Humidity of the same thermometer (optional)', x_place: 'Where to show it', autodetect: 'Detect entities automatically', _clean: 'Cleaning and ash', show_cleaning: 'Show cleaning', dirt_level: 'How dirty glass and fire chamber get' }
 };
 const OPT = {
   it: { round: 'Tonda', slim: 'Tonda slanciata', steel: 'Acciaio', glass: 'Vetro lucido', knob: 'Pomello', square: 'Squadrata', classic: 'Classica con piedini', black: 'Nero', anthracite: 'Antracite', grey: 'Grigio', white: 'Bianco', ivory: 'Avorio', red: 'Bordeaux', brown: 'Marrone', green: 'Verde', blue: 'Blu', stone: 'Pietra', custom: 'Personalizzato', same: 'Come il rivestimento', slots: 'Fessure', smooth: 'Liscia', tiles: 'Piastrelle', tall: 'Verticale', wide: 'Largo', arch: 'Ad arco', right: 'Destra', left: 'Sinistra', none: 'Nessuno', transparent: 'Trasparente', dark: 'Scuro', room: 'Stanza', theme: 'Tema di Home Assistant', auto: 'Automatico', christmas: 'Natale', pellet: 'Pellet', wood: 'Legna', gas: 'Gas', natural: 'Naturale', purple: 'Viola', real: 'Segue la stufa', always: 'Sempre', never: 'Mai', amber: 'Ambra', cyan: 'Azzurro', target: 'Impostata', full: 'Completi', compact: 'Compatti', vertical: 'Verticale', horizontal: 'Orizzontale', it: 'Italiano', en: 'English', light: 'Ridotte', off: 'Spente', tile: 'Riquadro', chip: 'Etichetta piccola', stove: 'Sulla stufa', plain: 'Semplice', plate: 'Targhetta', engraved: 'Incisa', sans: 'Moderno', serif: 'Classico', script: 'Corsivo' },
   en: { round: 'Round', slim: 'Slim round', steel: 'Steel', glass: 'Glossy glass', knob: 'Knob', square: 'Square', classic: 'Classic with feet', black: 'Black', anthracite: 'Anthracite', grey: 'Grey', white: 'White', ivory: 'Ivory', red: 'Burgundy', brown: 'Brown', green: 'Green', blue: 'Blue', stone: 'Stone', custom: 'Custom', same: 'Same as cladding', slots: 'Slots', smooth: 'Smooth', tiles: 'Tiles', tall: 'Tall', wide: 'Wide', arch: 'Arch', right: 'Right', left: 'Left', none: 'None', transparent: 'Transparent', dark: 'Dark', room: 'Room', theme: 'Home Assistant theme', auto: 'Automatic', christmas: 'Christmas', pellet: 'Pellets', wood: 'Wood', gas: 'Gas', natural: 'Natural', purple: 'Purple', real: 'Follows the stove', always: 'Always', never: 'Never', amber: 'Amber', cyan: 'Light blue', target: 'Target', full: 'Full', compact: 'Compact', vertical: 'Vertical', horizontal: 'Horizontal', it: 'Italiano', en: 'English', light: 'Reduced', off: 'Off', tile: 'Tile', chip: 'Small label', stove: 'On the stove', plain: 'Plain', plate: 'Plate', engraved: 'Engraved', sans: 'Modern', serif: 'Classic', script: 'Script' }
 };
 const DEF = {
-  language: 'auto', autodetect: true, shape: 'round', color: 'black', front_color: 'same', top_color: 'same', front_style: 'auto', brand_style: 'plain', brand_font: 'sans', brand_size: 13, show_schedule: true, show_power: true, finish: 'slots', window_shape: 'tall', handle: 'right', show_pipe: true, brand: '', background: 'dark', decoration: 'none',
+  language: 'auto', autodetect: true, shape: 'round', color: 'black', front_color: 'same', top_color: 'same', front_style: 'auto', brand_style: 'plain', brand_font: 'sans', brand_size: 13, show_schedule: true, show_power: true, show_cleaning: true, dirt_level: 100, finish: 'slots', window_shape: 'tall', handle: 'right', show_pipe: true, brand: '', background: 'dark', decoration: 'none',
   fuel: 'pellet', flame_color: 'natural', flame_size: 100, flame_speed: 100, flame_mode: 'real', sparks: true, show_heat: true, show_smoke: true, glow: true, animations: 'full',
   display_color: 'amber', display_main: 'room', show_status: true, decimals: 1, scale: 100,
   layout: 'auto', controls: 'full', confirm: true, show_badges: true
@@ -126,10 +132,35 @@ function detect(hass, cfg) {
   return out;
 }
 
+/* ───────────── Cenere / Ash ─────────────
+   a, b: kg/h di pellet a potenza minima e massima; p: % di cenere; l: litri del cassetto; d: g per litro di cenere;
+   w: % a cui avvisare; g: giorni massimi (0 = mai); k: correzione ricavata dalle pulizie */
+const ASH = { a: .83, b: 1.94, p: .7, l: 2, d: 400, w: 90, g: 0, k: 1 };
+const ASH_LIM = { a: [.05, 20], b: [.05, 20], p: [.05, 20], l: [.1, 100], d: [50, 1500], w: [10, 100], g: [0, 365], k: [.2, 5], now: [0, 200] };
+const ASH_MIN = 10; /* minuti fra due conteggi / minutes between counts */
+const ashSet = t => { let j = {}; try { j = JSON.parse(t) || {}; } catch (e) { /* valori predefiniti / defaults */ } const o = {}; for (const k in ASH) { const v = num(j[k]); o[k] = v === null ? ASH[k] : clamp(v, ...ASH_LIM[k]); } return o; };
+const ashFull = p => p.l * p.d / (p.p * 10 * p.k); /* kg di pellet che riempiono il cassetto / kg of pellets that fill the drawer */
+function drawSoot(cv, q) {
+  const W = cv.width = 170, H = cv.height = 230, c = cv.getContext('2d'); if (q < .02) return; let s = 7; const R = () => (s = (s * 16807) % 2147483647) / 2147483647, k = Math.min(q, 1.3);
+  c.fillStyle = `rgba(124,108,91,${.36 * k})`; c.fillRect(0, 0, W, H);
+  const blob = (x, y, r, a, col) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(.55, `rgba(${col},${a * .55})`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); };
+  for (let i = 0; i < 90; i++) { const e = R(), u = R(), side = i % 5, x = side < 2 ? u * W * .2 : side < 4 ? W - u * W * .2 : R() * W, y = side < 4 ? H * (1 - Math.pow(e, 1.3)) : e < .6 ? H - u * 34 : u * 26; blob(x, y, 14 + R() * 30 * (.5 + .5 * k), .24 * k, '14,10,7'); }
+  for (let i = 0; i < 26; i++) blob(R() * W, H * (.25 + R() * .7), 10 + R() * 26, .15 * k * k, '44,33,25');
+  for (let i = 0; i < 16; i++) { const x = R() * W, y = R() * H * .5, h = 40 + R() * 90, g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, 'rgba(150,138,124,0)'); g.addColorStop(.5, `rgba(150,138,124,${.26 * k})`); g.addColorStop(1, 'rgba(150,138,124,0)'); c.fillStyle = g; c.fillRect(x, y, 1.5 + R() * 5, h); }
+  for (let i = 0; i < 210 * k; i++) { c.fillStyle = i % 3 ? `rgba(24,18,14,${.25 + R() * .4})` : `rgba(176,168,158,${.2 + R() * .35})`; c.beginPath(); c.arc(R() * W, H * Math.pow(R(), .6), .4 + R() * 1.1, 0, 7); c.fill(); }
+}
+function drawPile(q, front) {
+  const W = 170, H = 230, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d'); let s = front ? 91 : 37; const R = () => (s = (s * 16807) % 2147483647) / 2147483647, k = Math.min(q, 1.3), h = (front ? 13 : 44) * Math.pow(k, .7);
+  const y = x => H - h * ((front ? .75 : .5 + .5 * Math.pow(Math.abs(x / W - .5) * 2, 1.3)) + .09 * Math.sin(x / 9 + s0) + .06 * Math.sin(x / 3.7)); const s0 = front ? 2 : 0;
+  const g = c.createLinearGradient(0, H - h * 1.2, 0, H); g.addColorStop(0, '#b3aea8'); g.addColorStop(.4, '#8b8680'); g.addColorStop(1, '#4b4743'); c.fillStyle = g; c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= W; x += 2) c.lineTo(x, y(x)); c.lineTo(W, H); c.fill();
+  for (let i = 0; i < 260 * k; i++) { const x = R() * W, t = y(x); c.fillStyle = ['#d3cfc9', '#6a655f', '#2f2b28', '#a39e97'][i % 4]; c.globalAlpha = .55; c.beginPath(); c.ellipse(x, t + R() * (H - t), .7 + R() * 1.6, .5 + R() * .8, 0, 0, 7); c.fill(); }
+  return cv;
+}
+
 /* ───────────── Fiamma / Flame ───────────── */
 function makeFire(cv) {
   const W = cv.width = 170, H = cv.height = 230, c = cv.getContext('2d');
-  let P = [], S = [], pel = [], raf = 0, last = 0, o = { level: 0, phase: 'off', key: 'natural', speed: 1, size: 1, sparks: true, fuel: 'pellet', on: true }, vis = true, cur = 0, ember = 0, spr = [], sk = '';
+  let P = [], S = [], pel = [], raf = 0, last = 0, o = { level: 0, phase: 'off', key: 'natural', speed: 1, size: 1, sparks: true, fuel: 'pellet', on: true }, vis = true, cur = 0, ember = 0, spr = [], sk = '', pq = -1, pile = null;
   const R = (a, b) => a + Math.random() * (b - a);
   function sprites() {
     if (sk === o.key) return; sk = o.key;
@@ -141,6 +172,8 @@ function makeFire(cv) {
   function bed(t) {
     const y = H - 30, w = 86, col = (FLAMES[o.key] || FLAMES.natural), wood = o.fuel === 'wood', gas = o.fuel === 'gas';
     c.globalCompositeOperation = 'source-over';
+    const q = gas ? 0 : o.ash || 0; if (q !== pq) { pq = q; pile = q >= .02 ? [drawPile(q), drawPile(q, 1)] : null; }
+    if (pile) c.drawImage(pile[0], 0, 0);
     if (wood) {
       [[-34, 8, 82, -.12], [-30, 2, 78, .16], [-26, -10, 62, -.05]].forEach(([dx, dy, l, a], i) => {
         c.save(); c.translate(W / 2 + dx, y + dy); c.rotate(a); c.fillStyle = ['#3b2415', '#4a2e1b', '#54351f'][i]; c.beginPath(); c.roundRect(0, 0, l, 13, 6); c.fill();
@@ -155,6 +188,7 @@ function makeFire(cv) {
       }
       c.fillStyle = g; c.beginPath(); c.moveTo(W / 2 - w / 2, y + 1); c.quadraticCurveTo(W / 2, y + 12, W / 2 + w / 2, y + 1); c.lineTo(W / 2 + w / 2 - 9, y + 22); c.quadraticCurveTo(W / 2, y + 30, W / 2 - w / 2 + 9, y + 22); c.closePath(); c.fill();
     } else { c.fillStyle = '#26272b'; c.beginPath(); c.roundRect(20, y + 6, W - 40, 9, 4); c.fill(); }
+    if (pile) c.drawImage(pile[1], 0, 0);
   }
   function frame(t, still) {
     const dt = clamp((t - last) / 1000, 0, o.light ? .13 : .06) || .033; last = t; sprites();
@@ -330,7 +364,7 @@ dialog::backdrop{background:#000a;backdrop-filter:blur(3px)}
 .sheet{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,480px);max-height:88%;overflow:auto;box-sizing:border-box;background:linear-gradient(170deg,#252e43,#121722);border-radius:26px 26px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom));font-family:var(--ha-font-family-body,var(--paper-font-body1_-_font-family,Roboto,sans-serif))}
 @media(min-width:700px) and (min-height:560px){.sheet{bottom:auto;top:50%;transform:translate(-50%,-50%);border-radius:26px;padding-bottom:22px}}
 .tabs{display:flex;gap:5px;margin:14px 0 16px;background:#0004;border-radius:15px;padding:4px}
-.tabs button{flex:1 1 auto;padding:0 4px;height:42px;border-radius:12px;font-size:13px;font-weight:600;opacity:.75}.tabs button.on{background:#ffffff1f;opacity:1}
+.tabs button{flex:1 1 auto;padding:0 4px;height:42px;border-radius:12px;font-size:13px;font-weight:600;opacity:.75;white-space:nowrap}@media(max-width:430px){.tabs{gap:1px;padding:4px 3px;overflow-x:auto;scrollbar-width:none}.tabs button{font-size:12px;padding:0 3px;letter-spacing:-.01em}}.tabs button.on{background:#ffffff1f;opacity:1}
 .dial{display:flex;align-items:center;justify-content:center;gap:22px;margin:8px 0 4px}.dial .rnd{width:62px;height:62px;--mdc-icon-size:30px}
 .dial .v{font-size:58px;font-weight:700;min-width:140px;text-align:center;font-variant-numeric:tabular-nums}.dial .v small{font-size:.45em}
 input[type=range]{width:100%;height:34px;accent-color:var(--ac);margin:8px 0;touch-action:pan-x}
@@ -343,6 +377,12 @@ input[type=range]{width:100%;height:34px;accent-color:var(--ac);margin:8px 0;tou
 .rnd.sm{width:38px;height:38px;--mdc-icon-size:21px}.fr{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px}.ck{display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer}.ck input{width:21px;height:21px;accent-color:var(--ac);flex:none;margin:0}
 input[type=time]{background:#ffffff14;color:#fff;border:0;border-radius:12px;height:44px;padding:0 12px;font:inherit;font-size:18px;font-weight:600;color-scheme:dark}input[type=time]:disabled{opacity:.35}
 .mini{display:flex;align-items:center;gap:8px}.mini button{width:42px;height:42px;border-radius:50%;background:#ffffff1a;font-size:22px}.mini b{min-width:52px;text-align:center;font-size:17px}
+.soot{opacity:.96}.t-ash{left:0;top:84%}.t-ash.due{background:#b3301f;border-color:#ff9a8a}.t-ash.due ha-icon{color:#fff}
+.bar{height:9px;border-radius:9px;background:#8884;overflow:hidden;margin:9px 0 8px}.bar i{display:block;height:100%;border-radius:9px;background:var(--ac)}.due .bar i,.bar.due i{background:#ff5b49}
+.cl{display:block;width:100%;text-align:left}.cl .sm{font-size:13px;opacity:.8}.due .cl .cap{opacity:1;font-weight:700;font-size:14px}
+.gauge{text-align:center}.gauge .v{font-size:52px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}.gauge .v small{font-size:.45em}
+.fl{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border-bottom:1px solid #ffffff14;font-size:14.5px}.fl span{flex:1}.fl em{font-style:normal;opacity:.7;font-size:13px;width:38px}.fl input{width:78px;height:42px;box-sizing:border-box;background:#ffffff14;color:#fff;border:0;border-radius:12px;text-align:right;padding:0 10px;font:inherit;font-size:17px;font-weight:600}.fl input[type=time]{width:136px}.fl.bad input{outline:2px solid #ff6b60}
+.sh{margin:18px 0 2px;font-weight:700;font-size:14px;color:var(--ac)}
 .toast{color:#ff8f86;font-size:13px;text-align:center}
 .noan *{animation:none!important}.noan .smk,.noan .heat{display:none}
 @media(prefers-reduced-motion:reduce){.heat i,.smk i,.led,.busy .pill i{animation:none}}
@@ -353,7 +393,7 @@ class StovePlusCard extends HTMLElement {
   constructor() { super(); this.attachShadow({ mode: 'open' }); this._u = 'st' + (++UID); this._pend = {}; this._tab = null;
     const R = this.shadowRoot;
     R.addEventListener('click', e => { if (e.target.tagName === 'DIALOG') return this._closeDlg(); const b = e.composedPath().find(n => n.dataset && n.dataset.a); if (b && !b.disabled) this._act(b.dataset.a, b.dataset.v); });
-    R.addEventListener('input', e => { if (e.target.type !== 'range') return; this._drag = true; const v = R.querySelector('.dial .v'); if (v) v.innerHTML = this._n(+e.target.value, e.target.dataset.r === 'target' ? this._c.decimals : 0) + `<small>${esc(e.target.dataset.u || '')}</small>`; });
+    R.addEventListener('input', e => { const q = e.target.dataset && e.target.dataset.k; if (q && this._k) { this._k[q] = e.target.value; e.target.closest('.fl').classList.remove('bad'); const x = R.querySelector('.kest'); if (x) x.textContent = this._ashEst(); return; } if (e.target.type !== 'range') return; this._drag = true; const v = R.querySelector('.dial .v'); if (v) v.innerHTML = this._n(+e.target.value, e.target.dataset.r === 'target' ? this._c.decimals : 0) + `<small>${esc(e.target.dataset.u || '')}</small>`; });
     R.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.f; if (k && this._f) { if (e.target.type === 'checkbox') { this._f[k] = e.target.checked; this._sheet(this._data(), true); } else this._f[k] = e.target.value; return; } if (e.target.type !== 'range') return; this._drag = false; e.target.dataset.r === 'target' ? this._setTarget(+e.target.value, true) : this._act(e.target.dataset.r, e.target.value); });
   }
   static getStubConfig(hass) {
@@ -378,6 +418,7 @@ class StovePlusCard extends HTMLElement {
         exp('_fire', 'mdi:fire', [grid([sel('fuel', 'pellet', 'wood', 'gas'), sel('flame_color', 'natural', 'blue', 'green', 'purple'), sel('flame_mode', 'real', 'always', 'never')]), n('flame_size', 50, 130, 5, '%'), n('flame_speed', 40, 180, 10, '%'), grid([bool('sparks'), bool('show_heat'), bool('show_smoke'), bool('glow'), sel('animations', 'full', 'light', 'off')])]),
         exp('_disp', 'mdi:clock-digital', [grid([sel('display_color', 'amber', 'white', 'cyan', 'green', 'red'), sel('display_main', 'room', 'target'), { name: 'decimals', selector: { number: { min: 0, max: 1, mode: 'box' } } }, bool('show_status')])]),
         exp('_ctl', 'mdi:gesture-tap-button', [grid([sel('layout', 'auto', 'vertical', 'horizontal'), sel('controls', 'full', 'compact', 'none'), rgb('accent_color'), ...['step', 'min_temp', 'max_temp'].map(k => ({ name: k, selector: { number: { min: k === 'step' ? .1 : 0, max: k === 'step' ? 5 : 90, step: .1, mode: 'box' } } })), bool('confirm'), bool('show_badges'), bool('show_power'), bool('show_schedule')])]),
+        exp('_clean', 'mdi:broom', [bool('show_cleaning'), n('dirt_level', 0, 150, 10, '%')]),
         exp('_extra', 'mdi:thermometer-plus', [text('extra_title'), { name: 'extra', selector: { object: { multiple: true, reorder: true, label_field: 'entity', description_field: 'name', fields: { entity: { label: LBL[l].x_entity, required: true, selector: { entity: {} } }, name: { label: LBL[l].x_name, selector: { text: {} } }, humidity: { label: LBL[l].x_humidity, selector: { entity: { domain: 'sensor', device_class: 'humidity' } } }, icon: { label: LBL[l].x_icon, selector: { icon: {} } }, place: { label: LBL[l].x_place, selector: { select: { mode: 'dropdown', options: ['tile', 'chip', 'stove'].map(v => ({ value: v, label: OPT[l][v] })) } } } } } } }]),
         exp('_ent', 'mdi:format-list-bulleted', [bool('autodetect'), ent('power', 'switch', 'input_boolean'), ent('status', 'sensor', 'input_select', 'select'), ent('power_level', 'number', 'select', 'input_number', 'input_select', 'sensor'), ent('fan', 'select', 'number', 'fan', 'input_number', 'input_select'), ent('eco', 'switch', 'input_boolean'), ent('chrono', 'switch', 'input_boolean'), ent('room_temperature', 'sensor'), ent('target_temperature', 'number', 'input_number'), ent('smoke_temperature', 'sensor'), ent('smoke_fan', 'sensor'), ent('water_temperature', 'sensor'), ent('pellet_level', 'sensor'), ent('pump', 'binary_sensor')])
       ],
@@ -406,7 +447,7 @@ class StovePlusCard extends HTMLElement {
   disconnectedCallback() { this._ro?.disconnect(); this._io?.disconnect(); document.removeEventListener('visibilitychange', this._vh); this._fire?.stop(); clearTimeout(this._tt); this._closeDlg(); this._built = false; }
 
   /* ── Dati / Data ── */
-  _watch() { return [this._c.entity, ...Object.values(this._e || {}), ...this._autos().map(a => a.id), ...this._extra().flatMap(x => [x.id, x.hum])].filter(Boolean); }
+  _watch() { return [this._c.entity, ...Object.values(this._e || {}), ...(this._c.show_cleaning === false ? [] : [...Object.values(this._ashIds()), this._ashAuto()?.entity_id]), ...this._autos().map(a => a.id), ...this._extra().flatMap(x => [x.id, x.hum])].filter(Boolean); }
   get T() { const l = this._c.language; return TXT[l === 'auto' || !TXT[l] ? ((this._hass?.locale?.language || this._hass?.language || 'en').startsWith('it') ? 'it' : 'en') : l]; }
   get _loc() { return this._hass?.locale?.language || this._hass?.language || 'en'; }
   _s(role) { const id = this._e[role]; return id ? this._hass.states[id] : undefined; }
@@ -416,7 +457,7 @@ class StovePlusCard extends HTMLElement {
   get _slug() { return String(this._c.entity || this._c.power || 'stove').split('.')[1].toLowerCase().replace(/[^a-z0-9_]/g, '_'); }
   _autos() {
     if (!this._hass || this._c.show_schedule === false) return []; const pre = 'stove_plus_' + this._slug + '_', out = [], S = this._hass.states;
-    for (const id in S) if (id.startsWith('automation.')) { const own = String(S[id].attributes.id || '').startsWith(pre); if (own || (this._rel || []).includes(id)) out.push({ id, uid: S[id].attributes.id, own, on: S[id].state === 'on', dead: S[id].state === 'unavailable', name: S[id].attributes.friendly_name || id }); }
+    for (const id in S) if (id.startsWith('automation.') && S[id].attributes.id !== this._ashUid) { const own = String(S[id].attributes.id || '').startsWith(pre); if (own || (this._rel || []).includes(id)) out.push({ id, uid: S[id].attributes.id, own, on: S[id].state === 'on', dead: S[id].state === 'unavailable', name: S[id].attributes.friendly_name || id }); }
     return out.sort((a, b) => b.own - a.own || a.name.localeCompare(b.name));
   }
   async _related() {
@@ -488,6 +529,121 @@ class StovePlusCard extends HTMLElement {
     if (this._note) b += `<div class="toast" style="margin-top:10px">${esc(this._note)}</div>`;
     return b + (adm ? `<button class="bt" style="width:100%;margin-top:14px" data-a="aedit" data-v=""><ha-icon icon="mdi:plus"></ha-icon>${T.add}</button>` : `<div class="sub" style="margin-top:12px">${T.admin}</div>`) + `<div class="sub" style="margin:12px 0 0;font-size:12px">${T.schedNote}</div>`;
   }
+  /* ── Pulizia e cenere: contatori e automazione in Home Assistant, cosi' il calcolo va avanti anche a plancia chiusa / HA helpers and automation keep counting with the dashboard closed ── */
+  get _ashUid() { return 'stove_plus_ash_' + this._slug; }
+  _ashIds() { const b = 'stove_plus_' + this._slug; return { kg: `input_number.${b}_pellet`, h: `input_number.${b}_hours`, set: `input_text.${b}_ash`, dt: `input_datetime.${b}_cleaned` }; }
+  _ashAuto() { const S = this._hass.states, id = this._ashA; if (id && S[id]?.attributes.id === this._ashUid) return S[id]; for (const x in S) if (x.startsWith('automation.') && S[x].attributes.id === this._ashUid) { this._ashA = x; return S[x]; } return null; }
+  get _ashOn() { return this._c.show_cleaning !== false && this._c.fuel !== 'gas'; }
+  _ash(d) {
+    if (!this._ashOn) return null; const S = this._hass.states, I = this._ashIds(), kg = S[I.kg] && num(S[I.kg].state); if (kg === null || kg === undefined || !S[I.set]) return null;
+    const p = ashSet(S[I.set].state), full = ashFull(p), ratio = kg / full, hrs = num(S[I.h]?.state) ?? 0, ts = num(S[I.dt]?.attributes.timestamp), days = ts ? (Date.now() / 1000 - ts) / 86400 : null, au = this._ashAuto();
+    const day = t => { const x = new Date(t); return Date.UTC(x.getFullYear(), x.getMonth(), x.getDate()) / 864e5; }, ago = ts ? Math.max(0, day(Date.now()) - day(ts * 1000)) : null;
+    const left = Math.max(0, full * p.w / 100 - kg), rate = ['heating', 'ignition'].includes(d.phase) ? this._ashRate(d, p) : hrs > 5 ? kg / hrs : (p.a + p.b) / 2, perDay = days >= 1 && kg > 0 ? kg / days : null;
+    let inD = perDay ? Math.round(left / perDay) : null; if (p.g && days !== null) { const m = Math.max(0, Math.ceil(p.g - days)); inD = inD === null ? null : Math.min(inD, m); }
+    return { p, kg, full, ratio, hrs, ago, g: ratio * p.l * p.d, inD, inH: Math.round(left / rate), due: ratio * 100 >= p.w || (p.g > 0 && days !== null && days >= p.g), gone: !au, paused: au && au.state === 'off' };
+  }
+  /* Da dove leggere la potenza, valido sia nella card sia nell'automazione / Power source shared by card and automation */
+  _ashLv() {
+    const e = this._s('power_level'), id = this._e.power_level, D = id ? dom(id) : '', at = e ? e.attributes : {};
+    if (!id) return this._c.entity && num(this._hass.states[this._c.entity]?.attributes.power_level) !== null ? { id: this._c.entity, attr: 'power_level', lo: 1, hi: 5 } : null;
+    if (/select/.test(D)) { const o = (at.options || []).map(String), n = o.filter(x => x.trim() !== '' && !isNaN(x)).map(Number).filter(x => x > 0); if (n.length > 1) return { id, lo: Math.min(...n), hi: Math.max(...n) }; const list = o.filter(x => !/auto|off|spent/i.test(x)); return list.length > 1 ? { id, list } : { id, lo: 1, hi: 5 }; }
+    if (D === 'sensor') return at.unit_of_measurement === '%' ? { id, lo: 0, hi: 100 } : { id, lo: 1, hi: 5 };
+    const mn = num(at.min) ?? 1, mx = num(at.max) ?? 5; return { id, lo: mn === 0 && mx <= 10 ? 1 : mn, hi: mx };
+  }
+  _ashRate(d, p) {
+    if (d.phase === 'ignition') return p.a; if (d.phase !== 'heating') return 0;
+    const L = this._ashLv(); let q = .5; if (L) { const e = this._hass.states[L.id], raw = e ? (L.attr ? e.attributes[L.attr] : e.state) : null; if (L.list) { const i = L.list.indexOf(raw); if (i >= 0) q = i / (L.list.length - 1); } else { const v = num(raw); if (v !== null) q = clamp((v - L.lo) / ((L.hi - L.lo) || 1), 0, 1); } }
+    return p.a + (p.b - p.a) * q;
+  }
+  _ashTpl() {
+    const c = this._c, e = this._e, J = x => JSON.stringify(x), bad = J(BAD), L = this._ashLv(), map = {}; for (const k in c.states || {}) map[k] = [].concat(c.states[k]).map(x => String(x).toLowerCase());
+    let t = `{% set ns = namespace(f='') %}`;
+    if (e.status) t += `{% set s = states(${J(e.status)}) | lower | trim %}{% if s not in ${bad} %}{% for f, l in ${J(map)}.items() %}{% if s in l %}{% set ns.f = f %}{% endif %}{% endfor %}{% if not ns.f and not s is search('^(no|nessun)[ _]?(error|alarm|allarme|errore)?$') %}{% for f, r in ${J(PHASES.map(([f, r]) => [f, r.source]))} %}{% if not ns.f and s is search(r) %}{% set ns.f = f %}{% endif %}{% endfor %}{% endif %}{% endif %}`;
+    if (c.entity) t += `{% if not ns.f and states(${J(c.entity)}) not in ${bad} %}{% set ns.f = {'heating': 'heating', 'preheating': 'ignition', 'idle': 'idle', 'off': 'off', 'fan': 'cooling', 'defrosting': 'idle'}.get(state_attr(${J(c.entity)}, 'hvac_action') | string, '') %}{% endif %}`;
+    t += `{% if not ns.f %}{% set ns.f = 'heating' if ${e.power ? `is_state(${J(e.power)}, 'on')` : c.entity ? `states(${J(c.entity)}) not in ${J(['off', ...BAD])}` : 'false'} else 'off' %}{% endif %}`;
+    if (c.entity) t += `{% if states(${J(c.entity)}) in ['unavailable', 'unknown'] %}{% set ns.f = 'offline' %}{% endif %}`;
+    t += `{% set q = 0.5 %}`;
+    if (L) { const src = L.attr ? `state_attr(${J(L.id)}, ${J(L.attr)})` : `states(${J(L.id)})`; t += L.list ? `{% set l = ${J(L.list)} %}{% set v = ${src} %}{% set q = l.index(v) / ${L.list.length - 1} if v in l else 0.5 %}` : `{% set v = ${src} | float(-999) %}{% set q = 0.5 if v == -999 else [0, [1, (v - ${L.lo}) / ${(L.hi - L.lo) || 1}] | min] | max %}`; }
+    return t + `{{ p.a + (p.b - p.a) * q if ns.f == 'heating' else p.a if ns.f == 'ignition' else 0 }}`;
+  }
+  _ashAutomation(p, phones, at) {
+    const T = this.T, I = this._ashIds(), tag = this._ashUid, nm = String(this._c.name || this._hass.states[this._c.entity]?.attributes.friendly_name || 'Stove+').replace(/[{}%#]/g, ''), ev = 'STOVE_PLUS_CLEANED_' + this._slug.toUpperCase(), J = JSON.stringify;
+    const pct = k => `{{ (${k} * p.p * 10 * p.k / (p.l * p.d) * 100) | round(5) }}`, days = `((as_timestamp(now()) - as_timestamp(states(${J(I.dt)}), as_timestamp(now()))) / 86400)`, [m1, m2, m3, m4, m5, m6] = T.nM;
+    const msg = `${m1} {{ full | round(0) | int }}% (≈ {{ (kg1 * p.p * 10 * p.k) | round(0) | int }} g ${m2}). {{ states(${J(I.h)}) | float(0) | round(0) | int }} ${m3}, {{ kg1 | round(0) | int }} ${m4}. ${m5}: {{ ${days} | int }} ${m6}. ${T.cSafe}`;
+    return { alias: `${nm} · ${T.nA}`, description: T.nD, mode: 'queued',
+      triggers: [{ trigger: 'time_pattern', minutes: '/' + ASH_MIN, id: 'tick' }, { trigger: 'time', at: at + ':00', id: 'daily' }, { trigger: 'event', event_type: 'mobile_app_notification_action', event_data: { action: ev }, id: 'done' }, { trigger: 'numeric_state', entity_id: I.kg, below: .0005, id: 'reset' }],
+      variables: { phones, p: `{% set t = states(${J(I.set)}) %}{{ (t if t[:1] == '{' else ${J(J(p))}) | from_json }}`, kg: `{{ states(${J(I.kg)}) | float(0) }}`, kgh: this._ashTpl(), before: pct('kg') },
+      conditions: [{ condition: 'template', value_template: `{{ has_value(${J(I.kg)}) and (trigger.id != 'tick' or kgh | float(0) > 0) }}` }],
+      actions: [
+        { choose: [
+          { conditions: [{ condition: 'trigger', id: 'tick' }], sequence: [{ action: 'input_number.set_value', target: { entity_id: I.kg }, data: { value: `{{ (kg + kgh * ${ASH_MIN} / 60) | round(4) }}` } }, { action: 'input_number.set_value', target: { entity_id: I.h }, data: { value: `{{ (states(${J(I.h)}) | float(0) + ${ASH_MIN} / 60) | round(3) }}` } }] },
+          { conditions: [{ condition: 'trigger', id: 'done' }], sequence: [{ action: 'input_number.set_value', target: { entity_id: [I.kg, I.h] }, data: { value: 0 } }, { action: 'input_datetime.set_datetime', target: { entity_id: I.dt }, data: { datetime: `{{ now().strftime('%Y-%m-%d %H:%M:%S') }}` } }] },
+          { conditions: [{ condition: 'trigger', id: 'reset' }], sequence: [{ action: 'persistent_notification.dismiss', data: { notification_id: tag } }, { repeat: { for_each: '{{ phones }}', sequence: [{ action: 'notify.{{ repeat.item }}', continue_on_error: true, data: { message: 'clear_notification', data: { tag } } }] } }] }
+        ] },
+        { variables: { kg1: `{{ states(${J(I.kg)}) | float(0) }}` } }, { variables: { full: pct('kg1') } },
+        { condition: 'template', value_template: `{{ (trigger.id == 'tick' and before < p.w and full >= p.w) or (trigger.id == 'daily' and (full >= p.w or (p.g > 0 and ${days} >= p.g))) }}` },
+        { action: 'persistent_notification.create', data: { notification_id: tag, title: `${nm}: ${T.nT}`, message: msg } },
+        { repeat: { for_each: '{{ phones }}', sequence: [{ action: 'notify.{{ repeat.item }}', continue_on_error: true, data: { title: `${nm}: ${T.nT}`, message: msg, data: { tag, actions: [{ action: ev, title: T.cDone }] } } }] } }
+      ] };
+  }
+  _dec(v) { return String(v).replace('.', (1.1).toLocaleString(this._loc).charAt(1)); }
+  async _ashOpen() {
+    const a = this._ash(this._data()), S = this._hass.states, p = a ? a.p : ASH, all = this._phones(); const k = { phones: a ? [] : all.slice(), at: '18:00', err: '', isNew: !a }; for (const x in ASH) k[x] = this._dec(p[x]); k.now0 = k.now = String(a ? Math.round(a.ratio * 100) : 0);
+    if (S && this._ashAuto()) try { const o = await this._hass.callApi('GET', `config/automation/config/${this._ashUid}`); k.phones = (o.variables?.phones || []).slice(); k.at = (o.triggers || []).find(t => t.id === 'daily')?.at?.slice(0, 5) || k.at; } catch (e) { k.phones = null; k.err = this.T.failed; }
+    if (k.phones === null) { this._note = this.T.failed; } else this._k = k; this._sheet(this._data(), true);
+  }
+  _phones() { return Object.keys(this._hass.services?.notify || {}).filter(x => x.startsWith('mobile_app_')); }
+  _ashRead() { const o = {}; let bad = null; for (const x in ASH_LIM) { const v = Number(String(this._k[x]).trim().replace(',', '.')); if (String(this._k[x]).trim() === '' || !Number.isFinite(v) || v < ASH_LIM[x][0] || v > ASH_LIM[x][1]) bad = bad || x; o[x] = v; } if (!bad && o.b < o.a) bad = 'b'; if (!bad && !/^\d\d:\d\d$/.test(this._k.at)) bad = 'at'; return { o, bad }; }
+  _ashEst() { const { o, bad } = this._ashRead(); if (bad) return `${this.T.cBad}: ${this.T.cf[bad][0]}`; const f = ashFull(o); return this.T.cEst(this._n(f, 0), this._n(f / o.a, 0), this._n(f / o.b, 0)); }
+  async _ashSave() {
+    const k = this._k, T = this.T; if (!k || k.busy) return; const { o, bad } = this._ashRead(); k.bad = bad; k.err = bad ? `${T.cBad}: ${T.cf[bad][0]}` : '';
+    if (!bad) {
+      k.busy = true; this._sheet(this._data(), true);
+      try {
+        const I = this._ashIds(), h = () => this._hass, svc = (d, s, x) => h().callService(d, s, x), had = !!h().states[I.kg], hadDt = !!h().states[I.dt], nm = String(this._c.name || h().states[this._c.entity]?.attributes.friendly_name || 'Stove+'), N = { mode: 'box', min: 0, max: 1000000 };
+        const mk = [[I.kg, { ...N, step: .0001, unit_of_measurement: 'kg', icon: 'mdi:grain' }], [I.h, { ...N, step: .001, unit_of_measurement: 'h', icon: 'mdi:timer-outline' }], [I.set, { min: 0, max: 255, mode: 'text', icon: 'mdi:tune' }], [I.dt, { has_date: true, has_time: true, icon: 'mdi:broom' }]];
+        for (const [i, [id, x]] of mk.entries()) if (!h().states[id]) { await h().callWS({ type: dom(id) + '/create', name: id.split('.')[1], ...x }); try { await h().callWS({ type: 'config/entity_registry/update', entity_id: id, name: `${nm} · ${T.hN[i]}` }); } catch (e) { /* resta il nome tecnico / keeps the technical name */ } }
+        for (let i = 0; i < 40 && Object.values(I).some(id => !h().states[id]); i++) await new Promise(r => setTimeout(r, 150));
+        if (Object.values(I).some(id => !h().states[id])) throw new Error('helpers');
+        const p = {}; for (const x in ASH) p[x] = o[x];
+        await svc('input_text', 'set_value', { entity_id: I.set, value: JSON.stringify(p) });
+        if (!had || k.now !== k.now0) await svc('input_number', 'set_value', { entity_id: I.kg, value: +(ashFull(p) * o.now / 100).toFixed(4) });
+        if (!hadDt) await svc('input_datetime', 'set_datetime', { entity_id: I.dt, timestamp: Math.round(Date.now() / 1000) });
+        this._e = null; this._data(); await h().callApi('POST', `config/automation/config/${this._ashUid}`, this._ashAutomation(p, k.phones, k.at)); this._k = null; this._relT = 0;
+      } catch (e) { k.err = T.failed + (e?.body?.message || e?.message ? ': ' + (e?.body?.message || e.message) : ''); }
+      k.busy = false;
+    }
+    this._sheet(this._data(), true); this._render();
+  }
+  async _ashDone(v) {
+    const a = this._ash(this._data()), I = this._ashIds(), svc = (d, s, x) => this._hass.callService(d, s, x); this._ask = null; if (!a) return;
+    try {
+      if (v && a.ratio >= .2) await svc('input_text', 'set_value', { entity_id: I.set, value: JSON.stringify({ ...a.p, k: +clamp(a.p.k * (+v / 100) / a.ratio, ...ASH_LIM.k).toFixed(2) }) });
+      await svc('input_number', 'set_value', { entity_id: [I.kg, I.h], value: 0 }); await svc('input_datetime', 'set_datetime', { entity_id: I.dt, timestamp: Math.round(Date.now() / 1000) });
+    } catch (e) { this._msg = this.T.failed; clearTimeout(this._mt); this._mt = setTimeout(() => { this._msg = ''; this._render(); }, 5000); }
+    if (this._tab) this._sheet(this._data(), true); else this._closeDlg(); this._render();
+  }
+  get _adm() { return this._hass.user?.is_admin !== false && !!this._hass.callApi; }
+  _ashWhen(a) { const T = this.T; return a.gone ? '⚠️ ' + T.cGone : a.paused ? '⚠️ ' + T.cPause : a.due ? T.cNow : T.cIn(a.inD, this._n(a.inH, 0)); }
+  _ashBox(d) {
+    const T = this.T, a = this._ash(d), full = this._c.controls === 'full'; if (!a) return this._ashOn && this._adm && this._hass.callWS ? `<button class="bt" data-a="tab" data-v="clean"><ha-icon icon="mdi:broom"></ha-icon>${full ? T.cAct : T.clean}</button>` : '';
+    const pc = this._n(a.ratio * 100, 0); if (!full && !a.due) return `<button class="bt" data-a="tab" data-v="clean"><ha-icon icon="mdi:broom"></ha-icon>${T.clean} · ${pc}%</button>`;
+    return `<div class="box ${a.due ? 'due' : ''}"><button class="cl" data-a="tab" data-v="clean"><div class="row"><span class="cap"><ha-icon icon="mdi:broom"></ha-icon>${a.due ? T.cNow : T.cFull}</span><b>${pc}%</b></div><div class="bar"><i style="width:${clamp(a.ratio * 100, 0, 100).toFixed(1)}%"></i></div><div class="sm">${a.due ? `≈ ${this._n(a.g, 0)} g · ${T.cLast}: ${a.ago === null ? '–' : a.ago ? T.cAgo(a.ago) : T.cToday}` : this._ashWhen(a)}</div></button>${a.due ? `<button class="bt on" style="width:100%;margin-top:10px" data-a="cdone"><ha-icon icon="mdi:check"></ha-icon>${T.cDone}</button>` : ''}</div>`;
+  }
+  _cleanTab(d) {
+    const T = this.T, a = this._ash(d), k = this._k;
+    if (k) {
+      const f = x => `<label class="fl ${k.bad === x ? 'bad' : ''}"><span>${T.cf[x][0]}</span><input ${x === 'at' ? 'type="time"' : 'type="text" inputmode="decimal" autocomplete="off"'} data-k="${x}" value="${esc(k[x])}">${x === 'at' ? '' : `<em>${T.cf[x][1]}</em>`}</label>`, ph = [...new Set([...this._phones(), ...k.phones])];
+      return `<div class="sh" style="margin-top:0">${T.cSec[0]}</div>${f('a')}${f('b')}<div class="sh">${T.cSec[1]}</div>${f('p')}${f('l')}<div class="sub" style="margin:6px 0;font-size:12px;text-align:left">${T.cTip}</div>${f('d')}${f('k')}${f('now')}<div class="sub kest" style="margin:12px 0 0;text-align:left">${esc(this._ashEst())}</div><div class="sh">${T.cSec[2]}</div>${f('w')}${f('g')}${f('at')}<div class="cap" style="margin-top:12px">${T.cPhones}</div>${ph.length ? `<div class="seg wrap">${ph.map(x => `<button data-a="cphone" data-v="${esc(x)}" style="flex:1 1 130px;font-size:13px" class="${k.phones.includes(x) ? 'on' : ''}" aria-pressed="${k.phones.includes(x)}">${esc(x.slice(11).replace(/_/g, ' '))}</button>`).join('')}</div>` : `<div class="sub" style="margin:8px 0 0;font-size:12.5px;text-align:left">${T.cNoPh}</div>`}
+        ${k.err ? `<div class="toast" style="margin-top:12px">⚠️ ${esc(k.err)}</div>` : ''}<div class="btns" style="margin-top:16px"><button class="bt" data-a="ccancel">${T.cancel}</button><button class="bt on" data-a="csave" ${k.busy ? 'disabled' : ''}>${T.save}</button></div>`;
+    }
+    const note = this._note ? `<div class="toast" style="margin-top:10px">⚠️ ${esc(this._note)}</div>` : '';
+    if (!a) return `<div class="sub" style="padding:10px 0;line-height:1.5">${T.cIntro}</div>${this._adm ? `<button class="bt on" style="width:100%" data-a="cset"><ha-icon icon="mdi:broom"></ha-icon>${T.cAct}</button>` : `<div class="sub">${T.cAdm}</div>`}${note}`;
+    const li = (i, n, v, id) => `<button class="li" data-a="more" data-v="${id}"><ha-icon icon="mdi:${i}"></ha-icon><span>${n}</span><b>${v}</b></button>`, I = this._ashIds();
+    return `<div class="gauge"><div class="cap" style="justify-content:center">${T.cFull}</div><div class="v">${this._n(a.ratio * 100, 0)}<small>%</small></div></div><div class="bar ${a.due ? 'due' : ''}"><i style="width:${clamp(a.ratio * 100, 0, 100).toFixed(1)}%"></i></div><div class="sub" ${a.due ? 'style="opacity:1;font-weight:700;color:#ff8f86"' : ''}>${this._ashWhen(a)}</div>
+      ${li('delete-variant', T.cAsh, `≈ ${this._n(a.g, 0)} g`, I.kg)}${li('grain', T.cPel, `${this._n(a.kg, 1)} kg`, I.kg)}${li('timer-outline', T.cHrs, `${this._n(a.hrs, 0)} h`, I.h)}${li('calendar-check', T.cLast, a.ago === null ? '–' : a.ago ? T.cAgo(a.ago) : T.cToday, I.dt)}
+      <div class="btns" style="margin-top:16px">${this._adm ? `<button class="bt" data-a="cset"><ha-icon icon="mdi:tune"></ha-icon>${T.cSet}</button>` : ''}<button class="bt ${a.due ? 'on' : ''}" data-a="cdone"><ha-icon icon="mdi:check"></ha-icon>${T.cDone}</button></div><div class="sub" style="margin:14px 0 0;font-size:12.5px;text-align:left">⚠️ ${T.cSafe}</div>${note}`;
+  }
   _pending(k, actual) { const p = this._pend[k]; if (!p) return actual; if (p.v === actual || Date.now() > p.t) { delete this._pend[k]; return actual; } return p.v; }
   _data() {
     const h = this._hass, c = this._c; if (!this._e) this._e = detect(h, c);
@@ -545,8 +701,14 @@ class StovePlusCard extends HTMLElement {
   _more(id) { if (!id) return; this._closeDlg(); this.dispatchEvent(new CustomEvent('hass-more-info', { bubbles: true, composed: true, detail: { entityId: id } })); }
   _act(x, val) {
     const d = this._data(), base = d.target ?? d.room ?? 20;
-    if (x === 'tab') { this._tab = val; this._ask = null; this._f = null; this._note = ''; if (val === 'sched') { this._relT = 0; this._related(); } this._openDlg(); }
+    if (x === 'tab') { this._tab = val; this._ask = null; this._f = null; this._k = null; this._note = ''; if (val === 'sched') { this._relT = 0; this._related(); } this._openDlg(); }
     else if (x === 'aedit') { this._note = ''; if (!this._tab) { this._tab = 'sched'; this._openDlg(); } this._tab = 'sched'; this._editAuto(val); }
+    else if (x === 'cset') { this._note = ''; this._ashOpen(); }
+    else if (x === 'ccancel') { this._k = null; this._sheet(d, true); }
+    else if (x === 'csave') this._ashSave();
+    else if (x === 'cphone' && this._k) { const y = this._k.phones, i = y.indexOf(val); i < 0 ? y.push(val) : y.splice(i, 1); this._sheet(d, true); }
+    else if (x === 'cdone') { this._ask = 'clean'; this._openDlg(); }
+    else if (x === 'cyes') this._ashDone(val);
     else if (x === 'anim') this._animSet(val || '');
     else if (x === 'aopen') this._goto(val);
     else if (x === 'atog') { const e = this._hass.states[val]; if (e) this._call('automation', e.state === 'on' ? 'turn_off' : 'turn_on', { entity_id: val }); }
@@ -584,7 +746,7 @@ class StovePlusCard extends HTMLElement {
       <button class="hot pipe" data-a="tab" data-v="info" aria-label="${T.smoke}"></button>
       <button class="hot lcd" data-a="tab" data-v="temp" aria-label="${T.temp}"><b></b><span></span></button>
       <button class="hot vent" data-a="tab" data-v="air" aria-label="${T.air}"></button><div class="heat">${[8, 24, 40, 55, 70, 88].map((l, i) => `<i style="left:${l}%;animation-duration:${2.4 + i % 3 * .5}s;animation-delay:${-i * .7}s"></i>`).join('')}</div>
-      <button class="hot glass ${art.arch ? 'arch' : ''}" data-a="tab" data-v="flame" aria-label="${T.flame}" style="left:${p(x, 400)};top:${p(y, 640)};width:${p(w, 400)};height:${p(h, 640)}"><canvas></canvas></button>
+      <button class="hot glass ${art.arch ? 'arch' : ''}" data-a="tab" data-v="flame" aria-label="${T.flame}" style="left:${p(x, 400)};top:${p(y, 640)};width:${p(w, 400)};height:${p(h, 640)}"><canvas></canvas><canvas class="soot"></canvas></button>
       <button class="hot drawer" data-a="tab" data-v="flame" aria-label="${T.power}"></button><div class="tags"></div></div>
       <div class="panel"></div></div></ha-card><dialog><div class="sheet"></div></dialog>`;
     const R = this.shadowRoot, card = R.querySelector('ha-card');
@@ -594,8 +756,8 @@ class StovePlusCard extends HTMLElement {
     if (hex(c.accent_color)) this.style.setProperty('--ac', hex(c.accent_color)); else this.style.removeProperty('--ac');
     card.style.setProperty('--dc', DISP[c.display_color] || DISP.amber);
     this._fire?.stop(); this._fire = makeFire(R.querySelector('canvas'));
-    R.querySelector('dialog').onclose = () => { this._tab = null; this._ask = null; this._f = null; this._note = ''; this._drag = false; };
-    this._built = true; this._sig = ''; this._hz = null; this._fit();
+    R.querySelector('dialog').onclose = () => { this._tab = null; this._ask = null; this._f = null; this._k = null; this._note = ''; this._drag = false; };
+    this._built = true; this._sig = ''; this._hz = null; this._sq = -1; this._fit();
   }
   _fit() {
     const card = this.shadowRoot.querySelector('ha-card'), st = this.shadowRoot.querySelector('.stage'); if (!card || !st) return;
@@ -642,13 +804,15 @@ class StovePlusCard extends HTMLElement {
     $('.lcd span').textContent = c.show_status !== false ? (d.warn || busy || !sec ? d.label : `${sec} · ${d.label}`) : sec;
     lcd.classList.toggle('dim', ['off', 'offline'].includes(d.phase)); lcd.classList.toggle('err', d.phase === 'error'); lcd.style.setProperty('--dc', d.warn ? DISP.red : DISP[c.display_color] || DISP.amber);
     const am = this._anim(); card.classList.toggle('noan', am !== 'full'); const phase = c.flame_mode === 'always' ? 'heating' : c.flame_mode === 'never' ? 'off' : d.phase;
-    this._fire.set({ phase, level: d.level, key: c.flame_color, size: clamp(+c.flame_size || 100, 30, 150) / 100, speed: clamp(+c.flame_speed || 100, 20, 250) / 100, sparks: c.sparks !== false, fuel: c.fuel, on: am !== 'off', light: am === 'light' });
+    const ash = this._ash(d), dq = ash ? Math.round(clamp(ash.ratio, 0, 1.3) * clamp(num(c.dirt_level) ?? 100, 0, 150) / 2) / 50 : 0; if (dq !== this._sq) { this._sq = dq; drawSoot($('.soot'), dq); }
+    this._fire.set({ ash: dq, phase, level: d.level, key: c.flame_color, size: clamp(+c.flame_size || 100, 30, 150) / 100, speed: clamp(+c.flame_speed || 100, 20, 250) / 100, sparks: c.sparks !== false, fuel: c.fuel, on: am !== 'off', light: am === 'light' });
     $('.halo').style.opacity = c.glow !== false ? (phase === 'heating' ? .55 + .45 * d.level : phase === 'ignition' ? .3 : phase === 'cooling' ? .15 : 0) : 0;
     const fanOff = d.fan && d.fan.v === '0'; $('.heat').style.opacity = c.show_heat !== false && (hot || d.phase === 'cooling') && !fanOff ? .4 + .6 * (d.fan ? d.fan.frac : .6) : 0;
     $('.smk').style.opacity = c.show_smoke !== false && c.show_pipe !== false && (hot || busy) ? (d.phase === 'ignition' ? 1 : .5) : 0;
     const tag = (cls, r, ic) => { const e = this._s(r); return live(e) ? `<button class="tag ${cls}" data-a="more" data-v="${esc(e.entity_id)}"><ha-icon icon="${ic}"></ha-icon>${esc(this._fmt(e))}</button>` : ''; };
     let tags = ''; if (c.show_badges !== false) {
       tags = tag('t-smoke', 'smoke_temperature', 'mdi:smoke') + tag('t-pel', 'pellet_level', 'mdi:grain') + tag('t-wat', 'water_temperature', 'mdi:water-thermometer');
+      if (ash) tags += `<button class="tag t-ash ${ash.due ? 'due' : ''}" data-a="tab" data-v="clean" aria-label="${T.cFull}"><ha-icon icon="mdi:broom"></ha-icon>${this._n(ash.ratio * 100, 0)}%</button>`;
       if (d.fan) tags += `<button class="tag t-fan" data-a="tab" data-v="air"><ha-icon icon="mdi:fan"></ha-icon>${esc(d.fan.opts ? (/^auto$/i.test(d.fan.v) ? T.auto : d.fan.v) : d.fan.ro ? d.fan.v : this._n(d.fan.v, 0) + d.fan.unit)}</button>`;
       if (d.power) tags += `<button class="tag lev" data-a="tab" data-v="flame" aria-label="${T.power}">${[1, 2, 3, 4, 5].map(i => { const n = d.power.opts && d.power.opts.length <= 5 && !isNaN(d.power.v) ? +d.power.v : Math.round(d.power.frac * 5); return `<i class="${i <= n && d.phase !== 'off' ? 'on' : ''}"></i>`; }).join('')}</button>`;
     }
@@ -661,7 +825,7 @@ class StovePlusCard extends HTMLElement {
       if (c.controls === 'full') { if (d.power && c.show_power !== false) pn += `<div class="box">${this._seg('power_level', d.power)}</div>`; if (d.fan) pn += `<div class="box">${this._seg('fan', d.fan)}</div>`; }
       pn += `<div class="btns">${pw}${this._toggles()}</div>`;
       if (c.controls === 'full') { const li = this._list(d, true).filter(x => x[2] !== T.room); if (li.length) pn += `<div class="chips">${li.map(([id, i, n, v]) => `<button class="chip" data-a="more" data-v="${esc(id)}"><ha-icon icon="${esc(i)}"></ha-icon>${esc(n)} <b>${esc(v)}</b></button>`).join('')}</div>`; }
-      pn += this._tiles();
+      pn += this._ashBox(d); pn += this._tiles();
       if (c.show_schedule !== false) { const au = this._autos(), adm = h.user?.is_admin !== false; pn += c.controls === 'full' ? `<div class="box"><div class="row"><button class="cap" data-a="tab" data-v="sched"><ha-icon icon="mdi:calendar-clock"></ha-icon>${T.schedule}</button><button class="rnd sm" data-a="${adm ? 'aedit' : 'tab'}" data-v="${adm ? '' : 'sched'}" aria-label="${T.add}"><ha-icon icon="mdi:plus"></ha-icon></button></div>${au.slice(0, 3).map(a => this._autoRow(a, adm)).join('')}${au.length > 3 ? `<button class="cap" style="margin-top:8px" data-a="tab" data-v="sched">+${au.length - 3}…</button>` : ''}</div>` : `<button class="bt" data-a="tab" data-v="sched"><ha-icon icon="mdi:calendar-clock"></ha-icon>${T.schedule}${au.length ? ` · ${au.filter(a => a.on).length} ${T.active}` : ''}</button>`; }
       if (this._msg) pn += `<div class="toast">⚠️ ${esc(this._msg)}</div>`;
     }
@@ -675,9 +839,10 @@ class StovePlusCard extends HTMLElement {
   _openDlg() { const g = this.shadowRoot.querySelector('dialog'); if (!g) return; this._sheet(this._data()); if (!g.open) g.showModal(); }
   _closeDlg() { const g = this.shadowRoot.querySelector('dialog'); if (g && g.open) g.close(); }
   _sheet(d, force) {
-    if (this._f && !force && !this._ask) return;
+    if ((this._f || this._k) && !force && !this._ask) return;
     const T = this.T, el = this.shadowRoot.querySelector('.sheet'), c = this._c;
     if (this._ask === 'del') return this._html(el, `<div class="ask"><ha-icon icon="mdi:delete-outline" style="--mdc-icon-size:46px;color:var(--ac)"></ha-icon><h3>${T.askDel}</h3><p>${T.delNote}</p><div class="btns"><button class="bt" data-a="no">${T.cancel}</button><button class="bt on" data-a="yes" data-v="del">${T.del}</button></div></div>`);
+    if (this._ask === 'clean') { const a = this._ash(d), cal = a && a.ratio >= .2; return this._html(el, `<div class="ask"><ha-icon icon="mdi:broom" style="--mdc-icon-size:46px;color:var(--ac)"></ha-icon><h3>${T.cAsk}</h3>${['off', 'offline'].includes(d.phase) ? '' : `<p style="color:#ff8f86;opacity:1">⚠️ ${T.cHot}</p>`}<p>${cal ? T.cAskN : T.cAsk0}</p>${cal ? `<div class="seg wrap">${[[25, '¼'], [50, '½'], [75, '¾'], [100, '100%'], [125, T.cOver]].map(([v, n]) => `<button data-a="cyes" data-v="${v}">${n}</button>`).join('')}</div>` : ''}<div class="btns"><button class="bt" data-a="no">${T.cancel}</button><button class="bt ${cal ? '' : 'on'}" data-a="cyes" data-v="">${cal ? T.cDunno : T.cDone}</button></div></div>`); }
     if (this._ask) return this._html(el, `<div class="ask"><ha-icon icon="mdi:${this._ask === 'on' ? 'fire' : 'power'}" style="--mdc-icon-size:46px;color:var(--ac)"></ha-icon><h3>${this._ask === 'on' ? T.askOn : T.askOff}</h3>${this._ask === 'on' ? `<p>${T.askOnNote}</p>` : ''}<div class="btns"><button class="bt" data-a="no">${T.cancel}</button><button class="bt on" data-a="yes" data-v="${this._ask}">${this._ask === 'on' ? T.turnOn : T.turnOff}</button></div></div>`);
     const t = this._tab || 'temp', none = `<div class="sub" style="padding:22px 0">${T.noCtl}</div>`; let b = '';
     if (t === 'temp') {
@@ -685,10 +850,11 @@ class StovePlusCard extends HTMLElement {
       const pm = d.a.preset_modes; if (Array.isArray(pm) && pm.length > 1) { const v = this._pending('preset', d.a.preset_mode); b += `<div class="cap" style="margin-top:10px">${T.preset}</div><div class="seg wrap">${pm.map(p => `<button data-a="preset" data-v="${esc(p)}" class="${p === v ? 'on' : ''}">${esc(this._hass.formatEntityAttributeValue ? this._hass.formatEntityAttributeValue(d.cl, 'preset_mode', p) : p)}</button>`).join('')}</div>`; }
     } else if (t === 'flame') b = (d.power ? this._seg('power_level', d.power) : none) + (this._toggles() ? `<div class="btns" style="margin-top:14px">${this._toggles()}</div>` : '');
     else if (t === 'sched') b = this._schedTab(d);
+    else if (t === 'clean') b = this._cleanTab(d);
     else if (t === 'air') b = d.fan ? this._seg('fan', d.fan) : none;
     else { const st = this._s('status'), li = this._list(d); b = `<button class="li" data-a="more" data-v="${esc(st ? st.entity_id : c.entity || this._e.power)}"><ha-icon icon="mdi:fireplace"></ha-icon><span>${T.status}</span><b>${esc(d.label)}</b></button>` + li.map(([id, i, n, v]) => `<button class="li" data-a="more" data-v="${esc(id)}"><ha-icon icon="${esc(i)}"></ha-icon><span>${esc(n)}</span><b>${esc(v)}</b></button>`).join('') + `<div class="sub" style="margin:12px 0 0;font-size:12px">${T.details}</div>` + this._animBox() + `<div class="sub" style="margin:10px 0 0;font-size:11px">Stove+ ${CARD_VERSION}</div>`; }
-    const tabs = [['temp', T.temp], ['flame', T.flame], ['air', T.air], ...(c.show_schedule === false ? [] : [['sched', T.sched]]), ['info', T.info]];
-    this._html(el, `<div class="row"><div><div class="nm">${esc(c.name ?? d.cl?.attributes.friendly_name ?? '')}</div><div class="cap">${esc(d.label)}</div></div><button class="rnd" data-a="close" aria-label="${T.close}"><ha-icon icon="mdi:close"></ha-icon></button></div><div class="tabs">${tabs.map(([k, n]) => `<button data-a="tab" data-v="${k}" class="${k === t ? 'on' : ''}">${n}</button>`).join('')}</div>${b}${d.on === null || t === 'sched' ? '' : `<div class="btns" style="margin-top:18px"><button class="bt ${d.on ? 'on' : ''}" data-a="power"><ha-icon icon="mdi:power"></ha-icon>${d.on ? T.turnOff : T.turnOn}</button></div>`}${this._msg ? `<div class="toast" style="margin-top:10px">⚠️ ${esc(this._msg)}</div>` : ''}`);
+    const tabs = [['temp', T.temp], ['flame', T.flame], ['air', T.air], ...(c.show_schedule === false ? [] : [['sched', T.sched]]), ...(this._ashOn ? [['clean', T.clean]] : []), ['info', T.info]];
+    this._html(el, `<div class="row"><div><div class="nm">${esc(c.name ?? d.cl?.attributes.friendly_name ?? '')}</div><div class="cap">${esc(d.label)}</div></div><button class="rnd" data-a="close" aria-label="${T.close}"><ha-icon icon="mdi:close"></ha-icon></button></div><div class="tabs">${tabs.map(([k, n]) => `<button data-a="tab" data-v="${k}" class="${k === t ? 'on' : ''}">${n}</button>`).join('')}</div>${b}${d.on === null || t === 'sched' || t === 'clean' ? '' : `<div class="btns" style="margin-top:18px"><button class="bt ${d.on ? 'on' : ''}" data-a="power"><ha-icon icon="mdi:power"></ha-icon>${d.on ? T.turnOff : T.turnOn}</button></div>`}${this._msg ? `<div class="toast" style="margin-top:10px">⚠️ ${esc(this._msg)}</div>` : ''}`);
   }
 }
 /* Su alcune app e browser Home Assistant sostituisce il registro dei componenti dopo che la card si e' gia' registrata: si registra di nuovo / HA may swap the element registry after the card has loaded: register again */
