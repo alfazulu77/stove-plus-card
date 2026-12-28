@@ -9,6 +9,8 @@
 
 **🇮🇹 [Italiano](#-italiano) · 🇬🇧 [English](#-english)**
 
+**📖 [Guida completa a tutte le funzioni](https://github.com/alfazulu77/stove-plus-card/blob/main/GUIDA.md) · [Full user guide](https://github.com/alfazulu77/stove-plus-card/blob/main/GUIDE.md)**
+
 ![Stove+ card](images/preview.png)
 
 ---
@@ -65,6 +67,8 @@ type: custom:stove-plus-card
 entity: climate.la_mia_stufa
 ```
 
+Come si usa ogni funzione: **[guida completa](https://github.com/alfazulu77/stove-plus-card/blob/main/GUIDA.md)**.
+
 ### Personalizzare dall'editor visuale
 
 1. Apri la plancia e tocca la **matita** in alto a destra.
@@ -118,6 +122,8 @@ HACS → ⋮ → Custom repositories → `https://github.com/alfazulu77/stove-pl
 1. Download [`stove-plus-card.js`](https://github.com/alfazulu77/stove-plus-card/raw/main/stove-plus-card.js) and copy it to `/config/www/stove-plus-card.js` (create `www` if missing, then restart Home Assistant).
 2. **Settings → Dashboards → ⋮ → Resources → Add resource**: URL `/local/stove-plus-card.js`, type **JavaScript module**.
 3. Reload the page. After each update change the URL to `/local/stove-plus-card.js?v=2`, `?v=3`… Use only one of the two methods.
+
+How to use every feature: **[full guide](https://github.com/alfazulu77/stove-plus-card/blob/main/GUIDE.md)**.
 
 ### Customise with the visual editor
 
