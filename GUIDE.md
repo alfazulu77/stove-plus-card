@@ -83,6 +83,10 @@ The alert appears in Home Assistant and on the chosen phones, and repeats every 
 2. Empty the drawer and clean the burn pot and glass.
 3. Tap **I cleaned it** and say how full the drawer really was, so the next estimates improve. The question appears when the estimate is at least 20 %.
 
+The drawing then opens the door, vacuums the ash and wipes the glass.
+
+![Cleaning and pellet refill](images/animations.png)
+
 The button in the phone notification resets the count without the correction.
 
 > ⚠️ Put ash in a closed metal container: it can hide embers. This is an estimate and does not replace the checks and maintenance in your stove manual.
@@ -90,6 +94,7 @@ The button in the phone notification resets the count without the correction.
 ### Adjusting or removing it
 
 - **How dirty the drawing gets**: editor → **Cleaning and ash**, 0 to 150 %.
+- **No animation**: turn off **Animation when you have cleaned**.
 - **Hide it**: turn off **Show cleaning**. Counting and alerts continue.
 - **Pause it**: turn off the *… · ash and cleaning* automation.
 - **Remove it**: delete that automation and the four helpers whose IDs start with `stove_plus_`.
@@ -105,9 +110,9 @@ Cleaning is not shown for **gas**. For **wood**, enter your own consumption and 
 2. As an **administrator** tap **Turn on the pellet level**, then the button in the **Pellets** tab.
 3. Check consumption, hopper capacity (18 kg), bag weight (15 kg) and alert level (20 %), choose the phones and tap **Save**.
 
-The card creates two helpers and one automation, which counts **every 10 minutes** while the stove runs. You are alerted at the chosen level, again at 5 %, and when the stove itself reports `low_pellet`, `end_pellet` or `error_no_pellet`. In the drawing the lid opens and a bag pours pellets in until you record the refill.
+The card creates two helpers and one automation, which counts **every 10 minutes** while the stove runs. You are alerted at the chosen level, again at 5 %, and when the stove itself reports `low_pellet`, `end_pellet` or `error_no_pellet`.
 
-After loading tap **I refilled it**, say how much was really left if you know, and choose **½ bag**, **1 bag** or **Full**. The button in the phone notification sets the level to 100 %.
+After loading tap **I refilled it**, say how much was really left if you know, and choose **½ bag**, **1 bag** or **Full**: the lid opens and a bag pours the pellets in. The button in the phone notification sets the level to 100 %.
 
 > ⚠️ Follow your stove manual. If the stove is running, keep the bag off hot parts and close the lid properly.
 

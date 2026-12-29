@@ -137,6 +137,10 @@ Sotto i dati leggi subito quanti kg di pellet e quante ore servono per riempire 
 3. Tocca **Ho pulito**.
 4. Indica quanto era pieno davvero il cassetto: le stime successive si correggono. Con **Non lo so** riparte solo il conteggio.
 
+Subito dopo la card torna sulla stufa: lo sportello si apre, l'aspirapolvere toglie la cenere, poi lo straccio pulisce il vetro.
+
+![Pulizia e caricamento del pellet](images/animations.png)
+
 La domanda compare quando la stima è almeno al 20 %. Puoi toccare **Ho pulito** anche nella notifica del telefono: azzera il conteggio, ma senza correzione.
 
 > ⚠️ Metti la cenere in un contenitore di metallo chiuso: può nascondere braci. Il calcolo è una stima e non sostituisce i controlli e la manutenzione indicati nel manuale.
@@ -144,6 +148,7 @@ La domanda compare quando la stima è almeno al 20 %. Puoi toccare **Ho pulito**
 ### Regolare o togliere
 
 - **Quanto si sporca il disegno**: editor → **Pulizia e cenere**, da 0 (sempre pulito) a 150 %.
+- **Togliere l'animazione**: editor → **Pulizia e cenere**, togli **Animazione quando hai pulito**. Con le animazioni **Spente** non parte.
 - **Nascondere la pulizia**: togli **Mostra la pulizia**. Il conteggio e gli avvisi continuano.
 - **Mettere in pausa**: disattiva l'automazione *… · cenere e pulizia*.
 - **Eliminare tutto**: cancella quell'automazione e i quattro aiutanti in **Impostazioni → Dispositivi e servizi → Aiutanti**. I loro identificativi iniziano con `stove_plus_`.
@@ -155,7 +160,7 @@ Con il combustibile **Gas** la pulizia non compare. Con la **legna** inserisci i
 
 ![Livello del pellet](images/pellet.png)
 
-La card stima quanto pellet resta nel serbatoio e per quante ore basta. Quando sta per finire ti avvisa, e nel disegno la botola si apre e un sacco versa il pellet.
+La card stima quanto pellet resta nel serbatoio e per quante ore basta. Quando sta per finire ti avvisa; quando registri il caricamento, nel disegno la botola si apre e un sacco versa il pellet.
 
 ### Attivare il livello
 
@@ -179,14 +184,14 @@ La card crea due aiutanti e un'automazione. Il livello scende **ogni 10 minuti**
 
 - Alla soglia scelta e di nuovo al 5 %, in Home Assistant e sui telefoni.
 - Anche quando la stufa stessa segnala il pellet in esaurimento, se la tua integrazione lo comunica con gli stati `low_pellet`, `end_pellet` o `error_no_pellet`.
-- L'animazione del sacco si ripete finché non registri il caricamento.
+- L'etichetta con il sacco e la barra restano rosse finché non registri il caricamento.
 
 ### Registrare un caricamento
 
 1. Carica il pellet seguendo il manuale della stufa e richiudi bene la botola.
 2. Tocca **Ho caricato**.
 3. Se lo sai, indica quanto ne restava davvero: le stime successive si correggono. La domanda compare dopo aver consumato almeno un quarto di serbatoio.
-4. Scegli **½ sacco**, **1 sacco** o **Pieno**.
+4. Scegli **½ sacco**, **1 sacco** o **Pieno**: la card torna sulla stufa e il sacco versa il pellet nella botola.
 
 Il pulsante **Ho riempito il serbatoio** nella notifica del telefono riporta il livello al 100 %.
 
@@ -194,7 +199,7 @@ Il pulsante **Ho riempito il serbatoio** nella notifica del telefono riporta il 
 
 ### Regolare o togliere
 
-- **Solo l'animazione**: editor → **Livello del pellet**, togli **Animazione del sacco quando sta per finire**. Con le animazioni ridotte o spente resta solo la botola aperta.
+- **Solo l'animazione**: editor → **Livello del pellet**, togli **Animazione del sacco quando carichi**. Con le animazioni **Spente** non parte.
 - **Nascondere tutto**: togli **Mostra il livello del pellet**. Conteggio e avvisi continuano.
 - **Mettere in pausa**: disattiva l'automazione *… · livello del pellet*.
 
